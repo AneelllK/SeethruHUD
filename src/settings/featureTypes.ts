@@ -158,8 +158,8 @@ export interface Colors {
   lyrics: ColorSource | "match" | "classic";
 }
 
-/** "0.20 s early", "0.10 s late", "on time". */
+/** The lead as a short readout: "+0.20 s" (early), "−0.10 s" (late), "0 s". */
 export const leadLabel = (s: number): string => {
   const r = Math.round(s * 100) / 100;
-  return r === 0 ? "on time" : `${Math.abs(r).toFixed(2)} s ${r > 0 ? "early" : "late"}`;
+  return r === 0 ? "0 s" : `${r > 0 ? "+" : "−"}${Math.abs(r).toFixed(2)} s`;
 };

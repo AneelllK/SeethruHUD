@@ -174,7 +174,7 @@ pub fn maybe_selftest(app: &AppHandle) {
         std::thread::spawn(move || {
             std::thread::sleep(std::time::Duration::from_secs(9));
             let Some(win) = tauri::Manager::get_webview_window(&app, "main") else {
-                println!("[ui-test] no settings window");
+                dlog!("[ui-test] no settings window");
                 return;
             };
             let js = format!(
@@ -209,15 +209,15 @@ pub fn maybe_selftest(app: &AppHandle) {
             std::thread::sleep(std::time::Duration::from_secs(4));
             // AV_SKIP_MODE_TEST=cutout|hide_all picks the mode for the test (the default mode is cut-out).
             if let Ok(m) = crate::test_env("AV_SKIP_MODE_TEST") {
-                println!("[appfilter-test] skip mode -> {}", set_skip_mode(app.clone(), m));
+                dlog!("[appfilter-test] skip mode -> {}", set_skip_mode(app.clone(), m));
             }
-            println!("[appfilter-test] skip list -> {:?}", set_skip_apps(app.clone(), vec![id]));
-            println!("[appfilter-test] state.json skip_apps: {:?}", saved_skip_apps(&app));
+            dlog!("[appfilter-test] skip list -> {:?}", set_skip_apps(app.clone(), vec![id]));
+            dlog!("[appfilter-test] state.json skip_apps: {:?}", saved_skip_apps(&app));
             // AV_SKIP_TEST_REMOVE_AFTER=<s>: removes it again (the HUD must come back) and re-reads the saved file.
             if let Some(secs) = crate::test_env("AV_SKIP_TEST_REMOVE_AFTER").ok().and_then(|v| v.parse::<u64>().ok()) {
                 std::thread::sleep(std::time::Duration::from_secs(secs));
-                println!("[appfilter-test] skip list -> {:?}", set_skip_apps(app.clone(), Vec::new()));
-                println!("[appfilter-test] state.json skip_apps: {:?}", saved_skip_apps(&app));
+                dlog!("[appfilter-test] skip list -> {:?}", set_skip_apps(app.clone(), Vec::new()));
+                dlog!("[appfilter-test] state.json skip_apps: {:?}", saved_skip_apps(&app));
             }
         });
     }
@@ -228,9 +228,9 @@ pub fn maybe_selftest(app: &AppHandle) {
     std::thread::spawn(move || {
         let wait = |s: u64| std::thread::sleep(std::time::Duration::from_secs(s));
         wait(10);
-        println!("[appfilter-test] fullscreen_apps -> {}", set_fullscreen_apps(app.clone(), false));
+        dlog!("[appfilter-test] fullscreen_apps -> {}", set_fullscreen_apps(app.clone(), false));
         wait(10);
-        println!("[appfilter-test] fullscreen_apps -> {}", set_fullscreen_apps(app.clone(), true));
+        dlog!("[appfilter-test] fullscreen_apps -> {}", set_fullscreen_apps(app.clone(), true));
     });
 }
 
@@ -366,7 +366,7 @@ mod native {
         }
         if SUPPRESSED.swap(on, Ordering::Relaxed) != on {
             if cfg!(debug_assertions) {
-                println!("[appfilter] hud suppressed={on} frontmost={front:?}");
+                dlog!("[appfilter] hud suppressed={on} frontmost={front:?}");
             }
             *HIDDEN_BY.lock().unwrap_or_else(|e| e.into_inner()) = frontmost_name().unwrap_or_default();
             apply_marker(app);

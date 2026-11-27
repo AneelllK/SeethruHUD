@@ -66,7 +66,7 @@ pub fn system_audio_start(on_data: Channel<InvokeResponseBody>) -> Result<Starte
         }
     }))?;
     let sample_rate = tap.format.sample_rate;
-    println!("[system-audio] tap started: {:.0} Hz, {} ch", sample_rate, tap.format.channels);
+    dlog!("[system-audio] tap started: {:.0} Hz, {} ch", sample_rate, tap.format.channels);
 
     let subscribers = Arc::new(Mutex::new(vec![on_data]));
     let stop = Arc::new(std::sync::atomic::AtomicBool::new(false));
@@ -124,7 +124,7 @@ pub fn system_audio_stop(channel_id: u32) {
         if let Some(r) = state.take() {
             r.stop.store(true, std::sync::atomic::Ordering::Relaxed);
             drop(r); // stops the IOProc and destroys the tap + aggregate device
-            println!("[system-audio] tap stopped");
+            dlog!("[system-audio] tap stopped");
         }
     }
 }

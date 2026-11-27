@@ -2,12 +2,26 @@
 
 What changed in each version of SeethruHUD. Each release on the [Releases page](https://github.com/AneelllK/SeethruHUD/releases) shows the section for its version.
 
+## 1.0.3 (2026-11-27)
+
+### Fixed
+
+- Choosing a profile in Settings now also moves the overlay to that profile's monitor (it did so only from the menu-bar icon).
+
+### Changed
+
+- Clearer permission prompts: each says what the access is for, what happens if you choose Don't Allow, and where to change it later.
+- Settings shows an **Open System Settings** button while no system audio arrives, to turn the permission on after a Don't Allow.
+- Release builds no longer print routine status lines to the terminal; errors are still printed.
+- The release workflow pins every GitHub Action to an exact commit, and Dependabot proposes updates.
+- README: browser players, full-screen apps, live window cut-outs and profiles in Highlights; how the DMG is built; the tour works before any permission; the Spotify row is marked beta until tested with a live account; the Automation note says when the tour can start a player.
+
 ## 1.0.2 (2026-11-27)
 
 ### Added
 
 - Settings > Lyrics > **Find lyrics for**: all players, or music apps only (Apple Music, Spotify, Amazon Music), so browser and video titles are never sent to LRCLIB.
-- **Profiles** (Settings > Profile): save the current look (lyrics, visualization, effects, bars and colours, on/off and every option) and the monitor under a name, so one profile can use monitor 1 and another monitor 2, (Profile1, Profile2, … by default) and switch between looks in Settings or from the menu-bar icon. A built-in Default plus up to five of your own; past five, saving offers to overwrite one (never Default).
+- **Profiles** (Settings > Profile): save the current look (lyrics, visualization, effects, bars and colours, on/off and every option) and the monitor under a name, so one profile can use monitor 1 and another monitor 2 (names are Profile1, Profile2, … by default), and switch between looks in Settings or from the menu-bar icon. A built-in Default plus up to five of your own; past five, saving offers to overwrite one (never Default).
 - Menu-bar menu: **Overlay** (on/off) and **Screensaver** replace the Mode submenu (Off / Lyrics / Screensaver), and a **Profile** submenu picks a profile.
 - The Settings window shows the app version next to its title.
 - The overlay is cut out behind the SeethruHUD Settings window, so settings are easy to read while you change them. It is the first, ticked row of the skip list in Settings > Over other apps; untick it to draw over Settings again. (Not during the tour or the screensaver.)
@@ -20,7 +34,7 @@ What changed in each version of SeethruHUD. Each release on the [Releases page](
 - Apple Music and Spotify: fixed lines that showed again a moment after being replaced. Between polls the app re-sent the last playback position without moving it on, so the lyrics clock jumped back about a second every other second (this also made lyrics feel late).
 - Spectrum bars use a canvas only as big as the bars' strip instead of the whole screen, which lowers GPU work and memory.
 - A browser or video track with no lyrics match shows a small "Lyrics not found" instead of its title.
-- Lyrics appear a moment earlier (0.2 s by default), so each line is readable as it is sung. Adjust it in Settings > Lyrics > **Timing** (0.3 s late to 0.6 s early).
+- Lyrics appear a moment earlier (0.2 s by default), so each line is readable as it is sung. Adjust it in Settings > Lyrics > **Lyrics early by** (0.3 s late to 0.6 s early).
 - One or two cells of the 9-grid: long lines may use smaller text, and the previous line clears quickly, so lines no longer draw over each other.
 
 ### Security

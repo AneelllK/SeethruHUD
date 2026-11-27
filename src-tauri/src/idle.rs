@@ -114,13 +114,13 @@ pub fn init(app: &AppHandle) {
             }
             match decide(idle, threshold, cur, started, blocked) {
                 Action::Start => {
-                    println!("[idle] idle {idle:.0}s >= {threshold:.0}s: starting the screensaver");
+                    dlog!("[idle] idle {idle:.0}s >= {threshold:.0}s: starting the screensaver");
                     if mode::toggle_saver(&app).is_ok() {
                         STARTED_BY_IDLE.store(true, Ordering::Relaxed);
                     }
                 }
                 Action::Stop => {
-                    println!("[idle] input after the idle screensaver: leaving it");
+                    dlog!("[idle] input after the idle screensaver: leaving it");
                     STARTED_BY_IDLE.store(false, Ordering::Relaxed);
                     let _ = mode::toggle_saver(&app);
                 }

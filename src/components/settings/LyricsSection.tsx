@@ -65,7 +65,7 @@ export function LyricsSection({ settings, update, disabled }: Props) {
           ))}
         </select>
       </Row>
-      <Row label="Timing" value={leadLabel(settings.lyricsLeadSec)}>
+      <Row label="Lyrics early by" value={leadLabel(settings.lyricsLeadSec)}>
         <Slider label="Lyrics timing" min={RANGES.lyricsLeadSec[0]} max={RANGES.lyricsLeadSec[1]} step={0.05} value={settings.lyricsLeadSec} onChange={(v) => update({ lyricsLeadSec: v })} />
       </Row>
       <Row label="Find lyrics for">

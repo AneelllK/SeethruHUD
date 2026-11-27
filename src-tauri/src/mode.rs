@@ -450,7 +450,7 @@ pub fn apply(app: &AppHandle, mode: Mode) -> Result<Mode, String> {
         save(&inner);
     }
     apply_windows(app, mode)?;
-    println!("[mode] {}", mode.as_str());
+    dlog!("[mode] {}", mode.as_str());
     let _ = app.emit(EVENT, serde_json::json!({ "mode": mode.as_str() }));
     Ok(mode)
 }
@@ -564,7 +564,7 @@ pub fn on_shortcut(app: &AppHandle, shortcut: &Shortcut, pressed: ShortcutState)
         let action = inner.registered.iter().find(|(_, s)| *s == shortcut).map(|(a, _)| *a);
         (action, inner.data.mode)
     };
-    println!("[shortcut] {} (mode {})", action.unwrap_or("?"), mode.as_str());
+    dlog!("[shortcut] {} (mode {})", action.unwrap_or("?"), mode.as_str());
     match action {
         Some("hud") => {
             if let Err(err) = toggle_hud(app) {

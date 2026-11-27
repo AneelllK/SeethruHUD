@@ -18,7 +18,7 @@ import {
   suggestedName,
   type ProfileStore,
 } from "../../settings/profiles";
-import { DISPLAY_CHANGED, PROFILES_CHANGED, pushMenuProfiles } from "../../settings/profileMenu";
+import { DISPLAY_CHANGED, PROFILES_CHANGED, applyProfileById, pushMenuProfiles } from "../../settings/profileMenu";
 import { getDisplay } from "../../lib/tauri";
 import { Row, Section } from "../Controls";
 import { selectCls } from "./ToggleSection";
@@ -84,11 +84,13 @@ export function ProfilesSection({ settings, update }: Props) {
     setName("");
     setError(null);
   };
+  // Same path as the menu bar: the look, the profile's monitor and the menu check mark.
   const apply = (id: string): void => {
-    const p = allProfiles(store).find((x) => x.id === id);
-    if (!p) return;
-    update(p.look);
-    commit({ ...store, activeId: p.id });
+    if (!applyProfileById(id, update)) return;
+    setStore(loadProfiles());
+    setPanel({ kind: "none" });
+    setName("");
+    setError(null);
   };
   const choose = (id: string): void => {
     if (id === store.activeId && !modified) return;

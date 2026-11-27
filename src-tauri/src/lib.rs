@@ -1,3 +1,13 @@
+/// Status lines for the terminal (`[mode] lyrics`, `[window] hud opened`, …): printed in debug builds only, so a
+/// release build stays quiet. Errors keep using `eprintln!` and are printed in every build.
+macro_rules! dlog {
+    ($($arg:tt)*) => {
+        if cfg!(debug_assertions) {
+            println!($($arg)*);
+        }
+    };
+}
+
 mod appfilter;
 mod exclusions;
 mod idle;
@@ -109,6 +119,7 @@ pub fn run() {
             tour::tour_center_settings,
             tour::tour_demo,
             tour::tour_players,
+            tour::open_privacy_settings,
             tray::set_menu_profiles,
             appfilter::set_cut_out_settings,
             tray::take_pending_profile,

@@ -5,10 +5,10 @@
   <key>LSUIElement</key>
   <true/>
   <key>NSMicrophoneUsageDescription</key>
-  <string>SeethruHUD listens to the selected audio input (a microphone or other input, if you pick one) to analyse frequencies. Audio never leaves this Mac.</string>
+  <string>SeethruHUD listens to the audio input you picked in Settings (a microphone or another input) to animate the visuals. Audio never leaves this Mac. If you don't allow it, pick System audio in Settings instead. You can change it later in System Settings &gt; Privacy &amp; Security &gt; Microphone.</string>
   <key>NSAudioCaptureUsageDescription</key>
-  <string>SeethruHUD listens to the sound your Mac is playing (no BlackHole needed) to animate the visuals. Audio is analysed on this Mac and never recorded or sent anywhere.</string>
+  <string>SeethruHUD listens to the sound your Mac plays so the visuals move with the music. It is analysed on this Mac only, never recorded or sent. If you don't allow it, lyrics still work but the visuals stay still. You can turn it on later in System Settings &gt; Privacy &amp; Security &gt; Screen &amp; System Audio Recording.</string>
   <key>NSAppleEventsUsageDescription</key>
-  <string>SeethruHUD asks Apple Music and Spotify for the current track name, artist, album artwork and playback position so it can sync visuals and lyrics.</string>
+  <string>SeethruHUD asks this player which song is playing, its artwork and the playback position, to show synced lyrics. It only starts playback if you ask it to in the guided tour. If you don't allow it, lyrics for this player won't show (the visuals still work). You can change it later in System Settings &gt; Privacy &amp; Security &gt; Automation.</string>
 </dict>
 </plist>

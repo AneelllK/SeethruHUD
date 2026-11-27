@@ -50,7 +50,7 @@ pub fn run_in(home: &Path, identifier: &str) {
             continue;
         }
         match copy_dir(&old, &new) {
-            Ok(()) => println!("[migrate] copied {} -> {}", old.display(), new.display()),
+            Ok(()) => dlog!("[migrate] copied {} -> {}", old.display(), new.display()),
             Err(e) => eprintln!("[migrate] could not copy {}: {e}", old.display()),
         }
     }

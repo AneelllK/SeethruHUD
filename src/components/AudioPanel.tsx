@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { AudioFrame } from "../audio/AudioEngine";
 import { BANDS } from "../audio/bands";
 import { SYNTH_ID, type AudioEngineState } from "../hooks/useAudioEngine";
-import { logTelemetry } from "../lib/tauri";
+import { logTelemetry, openPrivacySettings } from "../lib/tauri";
 import { Section } from "./Controls";
 import { SourceSelector } from "./SourceSelector";
 
@@ -99,8 +99,18 @@ export function AudioPanel({ audio }: { audio: AudioEngineState }) {
       {silent && audio.selected !== SYNTH_ID && (
         <p className="text-xs text-amber-300">
           {audio.selected === "system"
-            ? "No audio arriving — play some music, or allow SeethruHUD in System Settings › Privacy & Security › Screen & System Audio Recording."
-            : "No audio arriving — check the selected input, or pick System audio (built-in)."}
+            ? "No audio arriving — play some music, or allow SeethruHUD in System Settings › Privacy & Security › Screen & System Audio Recording (System Audio Recording Only)."
+            : "No audio arriving — check the selected input, or pick System audio (built-in)."}{" "}
+          {audio.selected === "system" && (
+            <button
+              type="button"
+              data-testid="open-audio-privacy"
+              onClick={() => void openPrivacySettings("audio")}
+              className="cursor-pointer rounded border border-amber-300/40 bg-amber-400/10 px-1.5 py-0.5 text-amber-100 hover:bg-amber-400/20"
+            >
+              Open System Settings
+            </button>
+          )}
         </p>
       )}
     </Section>

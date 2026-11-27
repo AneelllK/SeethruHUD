@@ -302,7 +302,7 @@ function LyricsHud({ settings, saver, suppressed }: { settings: HudSettings; sav
         pos = est;
       }
 
-      // Lead (Settings > Lyrics > Timing): a word takes a moment to fade in, so without it the text becomes
+      // Lead (Settings > Lyrics > Lyrics early by): a word takes a moment to fade in, so without it the text becomes
       // readable a beat after it is sung (the playback position itself is accurate to a few ms).
       pos += leadRef.current;
       let idx = findActiveLine(lines, pos);

@@ -107,6 +107,26 @@ pub fn tour_center_settings(app: AppHandle) {
     }
 }
 
+/// The System Settings privacy page for a permission, by a fixed name (no URL comes from the web side).
+fn privacy_url(pane: &str) -> Option<&'static str> {
+    match pane {
+        // "Screen & System Audio Recording" (system audio is the "System Audio Recording Only" list on that page).
+        "audio" => Some("x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"),
+        "automation" => Some("x-apple.systempreferences:com.apple.preference.security?Privacy_Automation"),
+        "microphone" => Some("x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone"),
+        _ => None,
+    }
+}
+
+/// Opens System Settings at a privacy page, so a permission answered "Don't Allow" can be turned on later
+/// (macOS asks only once; after that the switch lives in System Settings).
+#[tauri::command]
+pub fn open_privacy_settings(pane: String) -> Result<(), String> {
+    let url = privacy_url(&pane).ok_or_else(|| format!("unknown privacy page: {pane}"))?;
+    std::process::Command::new("/usr/bin/open").arg(url).status().map_err(|e| e.to_string())?;
+    Ok(())
+}
+
 /// Which players the tour card may offer to start: Apple Music ships with macOS; Spotify only when installed.
 #[derive(Serialize)]
 pub struct TourPlayers {
@@ -273,21 +293,21 @@ pub fn maybe_selftest(app: &AppHandle) {
     std::thread::spawn(move || {
         let wait = |s: u64| std::thread::sleep(std::time::Duration::from_secs(s));
         wait(3);
-        println!("[tour-test] center");
+        dlog!("[tour-test] center");
         tour_center_settings(app.clone());
         wait(1);
-        println!("[tour-test] backdrop on");
+        dlog!("[tour-test] backdrop on");
         tour_backdrop(app.clone(), true);
         wait(2);
-        println!("[tour-test] demo on");
+        dlog!("[tour-test] demo on");
         let r = tauri::async_runtime::block_on(tour_demo(app.clone(), true, None));
-        println!("[tour-test] demo -> {r:?}");
+        dlog!("[tour-test] demo -> {r:?}");
         wait(6);
-        println!("[tour-test] demo off + backdrop off");
+        dlog!("[tour-test] demo off + backdrop off");
         let _ = tauri::async_runtime::block_on(tour_demo(app.clone(), false, None));
         tour_backdrop(app.clone(), false);
         wait(2);
-        println!("[tour-test] seen={}", get_tour_seen(app.clone()));
+        dlog!("[tour-test] seen={}", get_tour_seen(app.clone()));
     });
 }
 
@@ -398,7 +418,7 @@ mod native {
                 *saved = Some(ns.level());
             }
             ns.setLevel(SETTINGS_LEVEL); // above the HUD
-            println!("[tour] backdrop on level={BACKDROP_LEVEL} settings level={SETTINGS_LEVEL}");
+            dlog!("[tour] backdrop on level={BACKDROP_LEVEL} settings level={SETTINGS_LEVEL}");
         } else {
             BACKDROP.with(|cell| {
                 if let Some(panel) = cell.borrow().as_ref() {
@@ -428,7 +448,7 @@ mod native {
         if let (Some(level), Some(ns)) = (saved, settings_ns(settings)) {
             ns.setLevel(level);
         }
-        println!("[tour] backdrop off");
+        dlog!("[tour] backdrop off");
     }
 
     /// Centres the window in the visible area (below the menu bar, above the Dock) of its own display.
@@ -449,6 +469,14 @@ mod native {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn privacy_pages_are_a_fixed_list() {
+        assert!(privacy_url("audio").unwrap().ends_with("Privacy_ScreenCapture"));
+        assert!(privacy_url("automation").unwrap().ends_with("Privacy_Automation"));
+        assert!(privacy_url("microphone").unwrap().ends_with("Privacy_Microphone"));
+        assert!(privacy_url("https://example.com").is_none());
+    }
 
     #[test]
     fn only_the_two_fixed_play_scripts_exist() {

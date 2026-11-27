@@ -1,6 +1,6 @@
 [package]
 name = "audio-visualizer"
-version = "1.0.2"
+version = "1.0.3"
 description = "Audio-reactive desktop visualizer and lyric HUD"
 license = "MIT"
 edition = "2021"

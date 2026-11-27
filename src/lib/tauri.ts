@@ -313,6 +313,12 @@ export async function tourCenterSettings(): Promise<void> {
 }
 
 /** Tells the HUD to switch to the demo song (`on`) or back; opens the HUD if the overlay was off. No-op in a browser. */
+/** Opens System Settings at a privacy page (macOS asks for a permission only once; later changes happen there). */
+export async function openPrivacySettings(pane: "audio" | "automation" | "microphone"): Promise<void> {
+  if (!inTauri) return;
+  await invoke("open_privacy_settings", { pane }).catch((e) => debugLog(`open_privacy_settings failed: ${String(e)}`));
+}
+
 /** Players the tour can start for the user (Apple Music is always there; Spotify only when installed). */
 export async function tourPlayers(): Promise<{ music: boolean; spotify: boolean }> {
   if (!inTauri) return { music: false, spotify: false };

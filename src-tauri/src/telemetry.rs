@@ -49,7 +49,7 @@ pub fn format_line(t: &Telemetry) -> String {
 #[tauri::command]
 pub fn log_telemetry(telemetry: Telemetry) {
     if cfg!(debug_assertions) {
-        println!("{}", format_line(&telemetry));
+        dlog!("{}", format_line(&telemetry));
     }
 }
 
@@ -58,7 +58,7 @@ pub fn log_telemetry(telemetry: Telemetry) {
 pub fn log_line(window: tauri::Window, message: String) {
     if cfg!(debug_assertions) {
         let message: String = message.chars().take(400).collect();
-        println!("[{}] {}", window.label(), message);
+        dlog!("[{}] {}", window.label(), message);
     }
 }
 
@@ -83,7 +83,7 @@ pub fn save_snapshot(name: String, png_base64: String) -> Result<String, String>
     std::fs::write(&path, &bytes).map_err(|err| err.to_string())?;
 
     let shown = path.canonicalize().unwrap_or(path);
-    println!("[snap]  wrote {} ({} bytes)", shown.display(), bytes.len());
+    dlog!("[snap]  wrote {} ({} bytes)", shown.display(), bytes.len());
     Ok(shown.display().to_string())
 }
 

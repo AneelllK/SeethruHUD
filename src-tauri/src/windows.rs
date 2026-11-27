@@ -28,7 +28,7 @@ pub fn set_open(app: &AppHandle, label: &str, open: bool) -> tauri::Result<bool>
         (None, true) => create(app, label)?,
         _ => return Ok(open),
     }
-    println!("[window] {label} {}", if open { "opened" } else { "closed" });
+    dlog!("[window] {label} {}", if open { "opened" } else { "closed" });
     let _ = app.emit(EVENT, Toggled { label, open });
     Ok(open)
 }
@@ -253,7 +253,7 @@ mod cover {
         let app = NSApplication::sharedApplication(mtm);
         if app.activationPolicy() != want {
             let ok = app.setActivationPolicy(want);
-            println!("[hud] activation policy {want:?} ok={ok}");
+            dlog!("[hud] activation policy {want:?} ok={ok}");
         }
     }
 
@@ -274,7 +274,7 @@ mod cover {
             ns.orderOut(None);
             ns.orderFrontRegardless();
         }
-        println!(
+        dlog!(
             "[hud] collection behaviour fullscreen_apps={fullscreen_apps} bits={:#x} level={} frame={:?}",
             ns.collectionBehavior().0,
             ns.level(),
@@ -322,7 +322,7 @@ mod cover {
         // SAFETY: Tauri hands back a live NSWindow pointer; we are on the main thread.
         let ns: &NSWindow = unsafe { &*(ptr as *const NSWindow) };
         fit(mtm, ns, target);
-        println!("[hud] placed frame={:?}", ns.frame());
+        dlog!("[hud] placed frame={:?}", ns.frame());
     }
 
     pub fn apply(window: &WebviewWindow, on: bool, target: Option<&Target>) {
@@ -350,7 +350,7 @@ mod cover {
                 }
             }
             ns.orderFrontRegardless();
-            println!("[mode] screensaver cover_dock=true level={}", ns.level());
+            dlog!("[mode] screensaver cover_dock=true level={}", ns.level());
         } else if let Some((level, behavior)) = saved.take() {
             ns.setLevel(level);
             // Not the saved mask: the setting may have changed while covering.
@@ -359,7 +359,7 @@ mod cover {
             if let Some(t) = target {
                 fit(mtm, ns, t); // back on the chosen monitor, not necessarily the primary
             }
-            println!("[mode] cover_dock released level={}", ns.level());
+            dlog!("[mode] cover_dock released level={}", ns.level());
         }
     }
 }

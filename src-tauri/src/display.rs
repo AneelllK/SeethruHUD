@@ -241,7 +241,7 @@ pub fn get_display(app: AppHandle) -> Option<String> {
 #[tauri::command]
 pub fn set_display(app: AppHandle, id: Option<String>) -> Vec<DisplayInfo> {
     store_choice(&app, id.filter(|s| !s.is_empty()));
-    println!("[display] selected {:?}", selected(&app));
+    dlog!("[display] selected {:?}", selected(&app));
     crate::windows::reposition(&app);
     build_list(&app)
 }

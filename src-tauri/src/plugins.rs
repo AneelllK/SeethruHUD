@@ -951,8 +951,8 @@ mod tests {
         let list = scan_plugins(&tmp.0);
         let ok = serde_json::to_value(list.iter().find(|p| p.id == "pulse-rings").unwrap()).unwrap();
         let bad = serde_json::to_value(list.iter().find(|p| p.id == "broken").unwrap()).unwrap();
-        println!("valid plugin JSON: {ok}");
-        println!("invalid plugin JSON: {bad}");
+        dlog!("valid plugin JSON: {ok}");
+        dlog!("invalid plugin JSON: {bad}");
         let keys: Vec<_> = ok.as_object().unwrap().keys().cloned().collect();
         let mut expected = vec![
             "id", "name", "version", "author", "description", "resolutionScale", "params", "shader", "error",

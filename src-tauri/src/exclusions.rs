@@ -207,7 +207,7 @@ fn publish(app: &AppHandle, rects: Vec<Rect>, names: Vec<String>) {
         }
         return;
     }
-    println!("[exclusions] hud-exclusions {}", serde_json::to_string(&rects).unwrap_or_default());
+    dlog!("[exclusions] hud-exclusions {}", serde_json::to_string(&rects).unwrap_or_default());
     let _ = app.emit(EXCLUSIONS_EVENT, &rects);
     crate::appfilter::set_cut_apps(app, names);
 }
