@@ -1,0 +1,56 @@
+node_modules
+dist
+.debug
+*.log
+.DS_Store
+
+src-tauri/target
+src-tauri/gen/schemas
+
+.tools
+graphify-out/
+dist-mac
+*.zip
+docs/*.HEIC
+docs/*.heic
+/PROMPT.md
+src-tauri/helpers/mediaremote/build/
+
+# regenerable code-map output (noisy diffs): refresh with .tools/venv/bin/graphify update .
+graphify-out/graph.html
+graphify-out/graph.json
+graphify-out/manifest.json
+
+# agent context: handoffs, session changelog, internal plans (kept locally, never pushed)
+agent-context/
+CLAUDE.md
+.claude/skills/good-readme/
+
+# Demo video: capture scripts, captures and the teaser project (kept locally, never pushed)
+scripts/record/
+recordings/
+
+# Local secrets, editor and agent settings, release artefacts
+.env
+.env.*
+*.dmg
+.claude/settings.local.json
+.vscode/
+.idea/
+
+# Kept local, not part of the public repo: plugin AI prompt, its Claude skill, the black-hole sample, candidate GIFs
+/docs/plugins/PROMPT.md
+/plugins-examples/black-hole/
+/.claude/skills/av-shader-plugin/
+docs/media/candidates/
+/docs/DEMO-MODE-PLAN.md
+/docs/iphone-carplay-feasibility.md
+/docs/lyrics-translation-feasibility.md
+/docs/plugins-feasibility.md
+/docs/windows-port.md
+/docs/media/README.md
+/scripts/shot.sh
+/.graphifyignore
+/scripts/make-demo-track.mjs
+/scripts/make-demo-cc0.mjs
+/scripts/fullscreen-test.swift

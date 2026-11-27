@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>LSUIElement</key>
+  <true/>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>SeethruHUD listens to the selected audio input (a microphone or other input, if you pick one) to analyse frequencies. Audio never leaves this Mac.</string>
+  <key>NSAudioCaptureUsageDescription</key>
+  <string>SeethruHUD listens to the sound your Mac is playing (no BlackHole needed) to animate the visuals. Audio is analysed on this Mac and never recorded or sent anywhere.</string>
+  <key>NSAppleEventsUsageDescription</key>
+  <string>SeethruHUD asks Apple Music and Spotify for the current track name, artist, album artwork and playback position so it can sync visuals and lyrics.</string>
+</dict>
+</plist>

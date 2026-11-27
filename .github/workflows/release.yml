@@ -1,0 +1,95 @@
+name: Release
+
+# Pushing a tag such as v1.0.0 builds the macOS DMG and attaches it to a
+# GitHub Release. The tag must match the version in src-tauri/tauri.conf.json.
+# Builds are ad-hoc signed and not notarised (see docs/DEVELOPER-GUIDE.md).
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-dmg:
+    runs-on: macos-latest   # Apple Silicon runner, matches the aarch64 DMG
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Check tag matches app version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          APP=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          if [ "$TAG" != "$APP" ]; then
+            echo "Tag v$TAG does not match tauri.conf.json version $APP" >&2
+            exit 1
+          fi
+
+      - name: Extract release notes from CHANGELOG.md
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          awk -v v="$VER" '/^## /{p = ($2 == v)} p' CHANGELOG.md > "$RUNNER_TEMP/release-notes.md"
+          if [ ! -s "$RUNNER_TEMP/release-notes.md" ]; then
+            echo "CHANGELOG.md has no section '## $VER' to use as release notes" >&2
+            exit 1
+          fi
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck and web tests
+        run: |
+          pnpm typecheck
+          pnpm test
+
+      - name: Rust tests
+        run: cargo test --manifest-path src-tauri/Cargo.toml
+
+      - name: Build app and DMG
+        run: pnpm tauri build --bundles app,dmg
+
+      - name: Verify code signature
+        run: |
+          codesign --verify --deep --strict src-tauri/target/release/bundle/macos/SeethruHUD.app
+
+      - name: Upload DMG as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SeethruHUD-dmg
+          path: src-tauri/target/release/bundle/dmg/*.dmg
+          if-no-files-found: error
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            src-tauri/target/release/bundle/dmg/*.dmg \
+            --title "SeethruHUD $GITHUB_REF_NAME" \
+            --notes-file "$RUNNER_TEMP/release-notes.md"

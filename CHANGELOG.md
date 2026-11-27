@@ -1,0 +1,65 @@
+# Changelog
+
+What changed in each version of SeethruHUD. Each release on the [Releases page](https://github.com/AneelllK/SeethruHUD/releases) shows the section for its version.
+
+## 1.0.2 (2026-11-27)
+
+### Added
+
+- Settings > Lyrics > **Find lyrics for**: all players, or music apps only (Apple Music, Spotify, Amazon Music), so browser and video titles are never sent to LRCLIB.
+- **Profiles** (Settings > Profile): save the current look (lyrics, visualization, effects, bars and colours, on/off and every option) and the monitor under a name, so one profile can use monitor 1 and another monitor 2, (Profile1, Profile2, … by default) and switch between looks in Settings or from the menu-bar icon. A built-in Default plus up to five of your own; past five, saving offers to overwrite one (never Default).
+- Menu-bar menu: **Overlay** (on/off) and **Screensaver** replace the Mode submenu (Off / Lyrics / Screensaver), and a **Profile** submenu picks a profile.
+- The Settings window shows the app version next to its title.
+- The overlay is cut out behind the SeethruHUD Settings window, so settings are easy to read while you change them. It is the first, ticked row of the skip list in Settings > Over other apps; untick it to draw over Settings again. (Not during the tour or the screensaver.)
+- Guided tour: starts on **My music** when something is already playing; the Visualizations step ends on a faint Nebula (18 %).
+- Guided tour: the Skip button is red, and Next turns green and pulses when a step has waited a few seconds.
+- Guided tour: pick **My music** to tour with your own player instead of the demo song; if nothing plays yet, the card offers to shuffle your Apple Music library or resume Spotify (only on your click).
+
+### Changed
+
+- Apple Music and Spotify: fixed lines that showed again a moment after being replaced. Between polls the app re-sent the last playback position without moving it on, so the lyrics clock jumped back about a second every other second (this also made lyrics feel late).
+- Spectrum bars use a canvas only as big as the bars' strip instead of the whole screen, which lowers GPU work and memory.
+- A browser or video track with no lyrics match shows a small "Lyrics not found" instead of its title.
+- Lyrics appear a moment earlier (0.2 s by default), so each line is readable as it is sung. Adjust it in Settings > Lyrics > **Timing** (0.3 s late to 0.6 s early).
+- One or two cells of the 9-grid: long lines may use smaller text, and the previous line clears quickly, so lines no longer draw over each other.
+
+### Security
+
+- Strict Content Security Policy for both windows, and narrower window permissions for the overlay.
+- Album-art temp files live in a private folder in the app's cache.
+- Test and recording hooks are switched off in release builds.
+
+## 1.0.1 (2026-11-19)
+
+Documentation release. The app is the same as 1.0.0.
+
+### Changed
+
+- README: download and install steps moved to the top, with the Privacy & Security steps for an unsigned build.
+- README: desktop screenshots, and a gallery of screensaver GIFs for visualizations and for fireflies, snow and rain.
+- GIFs re-encoded at 960 px to make them smaller.
+
+## 1.0.0 (2026-11-18)
+
+First release.
+
+### Added
+
+- Synced lyrics, word by word, from [LRCLIB](https://lrclib.net), placed anywhere on the screen.
+- Visualizations: Nebula, Star trail and Aurora, plus shader plugins. Two samples ship with the app: Plasma dome and Pulse rings.
+- Effects: Snow, Rain and Fireflies.
+- Spectrum bars along up to two screen edges, with five response styles and peak caps.
+- Colour themes, album-art colours and four palettes.
+- Screensaver mode, with the song title, that can start by itself when you are idle.
+- Choose which monitor shows the overlay.
+- Click-through overlay, with a skip list for apps you pick.
+- Global keyboard shortcuts.
+- A guided tour with a built-in song.
+- System audio is captured with a Core Audio process tap, so no BlackHole or other audio driver is needed.
+- Now-playing information from Apple Music, Spotify (desktop app), Safari, QuickTime and other apps that publish to macOS Now Playing.
+
+### Known limitations
+
+- Apple Silicon and macOS 14.2 or later only.
+- The app is not notarised by Apple, so the first open needs the steps in the [README](README.md#install).
+- Native glass lyrics are experimental and need macOS 26.

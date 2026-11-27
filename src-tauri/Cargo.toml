@@ -1,0 +1,40 @@
+[package]
+name = "audio-visualizer"
+version = "1.0.2"
+description = "Audio-reactive desktop visualizer and lyric HUD"
+license = "MIT"
+edition = "2021"
+
+[lib]
+name = "audio_visualizer_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["macos-private-api", "tray-icon", "image-png"] }
+tauri-plugin-global-shortcut = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["time"] }
+base64 = "0.22"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+block2 = "0.6"
+objc2-app-kit = "0.3"
+objc2-foundation = "0.3"
+core-foundation = "0.10"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
+
+[features]
+# Lets a release build read the AV_* recording / testing variables (scripts/record/record.sh).
+# Never enabled for the shipped app; debug builds always read them.
+test-hooks = []

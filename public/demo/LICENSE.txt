@@ -1,0 +1,18 @@
+Guided-tour demo assets
+=======================
+
+cc0.m4a  (the "CC0 track")
+  Title:    Liquid Flame
+  Author:   Of Far Different Nature
+  Source:   https://opengameart.org/content/liquid-flame
+  License:  CC0 1.0 Universal (public domain dedication), as stated on the source page
+            (verified 2026-11-15). No attribution is required; it is given here anyway.
+  Changes:  trimmed and re-encoded to AAC.
+
+cc0.lrc, cc0-cover.png
+  Original work for this project (lyrics written and timed for the tour; cover artwork
+  generated for the project).
+
+original.m4a, original.lrc, original-cover.png
+  Original work for this project: synthesised for the project, with its own lyrics and
+  cover. No third-party material.

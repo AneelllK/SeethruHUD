@@ -1,0 +1,13 @@
+/* Ambient weather layer (snow / rain / fireflies / aurora). Above the nebula, beside the bars, below the lyrics. */
+.hud-weather {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  background: transparent;
+  z-index: 2;
+}
+/* Aurora (and any effect) used as a full-screen visualization: same stacking as the nebula / warp layers, below the bars. */
+.hud-weather-visual { z-index: 1; }

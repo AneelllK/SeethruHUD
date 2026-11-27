@@ -1,0 +1,10 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "hud",
+  "description": "Overlay window: events and read-only window info only. It never moves, shows or closes windows from JavaScript; Rust does that.",
+  "windows": ["hud"],
+  "permissions": [
+    "core:event:default",
+    "core:window:default"
+  ]
+}
