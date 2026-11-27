@@ -127,7 +127,7 @@ pub fn setup(app: &AppHandle) -> tauri::Result<()> {
         // fires for every click in the tray menu.
         let id: &str = event.id().as_ref();
         if cfg!(debug_assertions) {
-            println!("[tray] {id}");
+            dlog!("[tray] {id}");
         }
         handle_menu_event(app, &click_groups, id);
     })

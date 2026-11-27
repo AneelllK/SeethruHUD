@@ -1,0 +1,7 @@
+# Keeps the commit-pinned GitHub Actions in release.yml up to date (one weekly pull request, actions only).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

@@ -424,12 +424,12 @@ pub fn maybe_selftest(app: &AppHandle) {
         let (w, h, png) = test_mask("GLASS", 24);
         let at = |x: f64, y: f64| Some((GlassRect { x, y, w: w as f64, h: h as f64 }, png.clone()));
         let steps: [(u64, Option<(GlassRect, Vec<u8>)>); 3] = [(2, at(200.0, 300.0)), (2, at(300.0, 440.0)), (2, None)];
-        println!("[glass-test] supported={}", lyric_glass_supported());
+        dlog!("[glass-test] supported={}", lyric_glass_supported());
         for (wait, mask) in steps {
             std::thread::sleep(std::time::Duration::from_secs(wait));
             let shown = mask.is_some();
             let answer = apply_mask(&app, mask, 0.8);
-            println!("[glass-test] mask={} -> {answer}", if shown { "some" } else { "none" });
+            dlog!("[glass-test] mask={} -> {answer}", if shown { "some" } else { "none" });
         }
     });
 }

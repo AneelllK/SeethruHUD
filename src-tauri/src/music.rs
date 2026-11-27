@@ -516,16 +516,16 @@ fn publish(app: &AppHandle, sync: &MusicSync) {
 fn log(sync: &MusicSync) {
     let source = sync.app.as_deref().unwrap_or(sync.source.app_name());
     match sync.status {
-        Status::Playing => println!(
+        Status::Playing => dlog!(
             "[music] PLAYING      [{source}] \"{}\" — {} @ {:.2}s{}",
             sync.track,
             sync.artist,
             sync.position_sec,
             if sync.position_known == Some(false) { " (estimated)" } else { "" }
         ),
-        Status::Paused => println!("[music] PAUSED       [{source}]"),
-        Status::NotRunning => println!("[music] NOT_RUNNING  (no player active)"),
-        Status::Error => println!(
+        Status::Paused => dlog!("[music] PAUSED       [{source}]"),
+        Status::NotRunning => dlog!("[music] NOT_RUNNING  (no player active)"),
+        Status::Error => dlog!(
             "[music] ERROR        [{source}] {}",
             sync.error.as_deref().unwrap_or("unknown")
         ),
@@ -697,7 +697,7 @@ fn run_helper(app: &AppHandle, files: &HelperFiles) -> HelperRun {
     let pid = child.id() as i32;
     HELPER_PID.store(pid, Ordering::SeqCst);
     #[cfg(debug_assertions)]
-    println!("[now-playing] helper started (pid {pid})");
+    dlog!("[now-playing] helper started (pid {pid})");
 
     let done = std::sync::Arc::new(AtomicBool::new(false));
     let paused = std::sync::Arc::new(AtomicBool::new(false));
@@ -1066,8 +1066,8 @@ fn fetch_now_playing_artwork() -> Option<Artwork> {
     cleanup();
     #[cfg(debug_assertions)]
     match &result {
-        Some(a) => println!("[music] artwork [now playing] \"{}\": {} source bytes -> {} base64 chars ({})", a.key, bytes.len(), a.data_base64.len(), a.mime),
-        None => println!("[music] artwork [now playing] \"{key_for_log}\": could not be converted"),
+        Some(a) => dlog!("[music] artwork [now playing] \"{}\": {} source bytes -> {} base64 chars ({})", a.key, bytes.len(), a.data_base64.len(), a.mime),
+        None => dlog!("[music] artwork [now playing] \"{key_for_log}\": could not be converted"),
     }
     if result.is_some() {
         *cache = result.clone();

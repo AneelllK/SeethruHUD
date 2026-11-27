@@ -22,6 +22,8 @@ Synced lyrics and music-reactive visuals as a see-through overlay on your Mac, p
 
 SeethruHUD is a small menu-bar app. While music plays, it shows the lyrics word by word and animates colourful visuals that follow the sound. All of it sits on a transparent layer above your desktop. The layer ignores the mouse, so you can keep working underneath it. Switch to screensaver mode and the same show fills the screen on black.
 
+**Built to stay out of your way.** Every layer can be switched off, faded or moved: lyrics in one corner at low opacity, bars along one edge, no visuals at all, or the full show. Apps you choose (and the Settings window) are cut out of the overlay, and it can hide whenever one of them is in front. Save each setup as a **profile**, for example a quiet one for work and a full one for parties, and switch from the menu bar in one click.
+
 It hears your music through a Core Audio process tap, a built-in macOS feature. You do not need BlackHole, Loopback or any other audio driver.
 
 **And a full-screen screensaver:** the same show on black.
@@ -32,14 +34,18 @@ It hears your music through a Core Audio process tap, a built-in macOS feature. 
 
 | | |
 |---|---|
-| **Kinetic synced lyrics** | Words animate in time with the song, in any part of the screen you pick. Lyrics come from [LRCLIB](https://lrclib.net). |
+| **Stays out of your way** | Fade, move or switch off each layer (lyrics, visuals, effects, bars), keep the overlay off the apps you choose, and switch between saved setups with **profiles** from the menu bar. |
+| **Kinetic synced lyrics** | Words animate in time with the song, sized by emphasis, in solid text or frosted, clear or liquid glass, in any part of the screen you pick. Timing is adjustable. Lyrics come from [LRCLIB](https://lrclib.net). |
+| **Any player** | Apple Music, Spotify, and browser players such as YouTube or SoundCloud in Safari, Chrome, Edge, Firefox, Arc, Brave and more. Video titles are tidied up first ("- Topic", "VEVO", "(Official Video)" and the like are dropped). |
 | **Visualizations** | Nebula, Star trail, Aurora, or your own [shader plugins](docs/plugins/README.md). |
 | **Effects** | Snow, Rain and Fireflies, layered on top. |
 | **Spectrum bars** | Along up to two screen edges, with five response styles and peak caps. |
 | **Colours** | Five themes, album-art colours, or four palettes, set in one place. |
 | **Screensaver mode** | The same view on black, with the song title drifting in a corner. It can start by itself when you are idle. |
-| **Multiple monitors** | Keep the overlay on your main display or send it to any other connected monitor, chosen in the **Display** row in Settings. If that monitor is unplugged, it returns to the primary display. |
-| **Click-through** | The overlay never takes mouse input. A skip list keeps it away from apps you choose. |
+| **Multiple monitors** | Keep the overlay on your main display or send it to any other connected monitor, chosen in the **Display** row in Settings or per profile. If that monitor is unplugged, it returns to the primary display. |
+| **Profiles** | Save a whole look (and its monitor) under a name and switch from Settings or the menu-bar icon. A built-in Default plus up to five of your own. |
+| **Works over full-screen apps** | The overlay also shows over other apps' full-screen windows (each full-screen Space). |
+| **Live window cut-outs** | The overlay never takes mouse input, and it is cut out behind the windows of apps you choose (and behind its own Settings window) as they move, with no Screen Recording permission. Or hide it while one of those apps is in front. |
 | **Private** | No telemetry. Audio is analysed in memory and never stored or sent. |
 
 <details>
@@ -50,7 +56,7 @@ It hears your music through a Core Audio process tap, a built-in macOS feature. 
 - **Spectrum bar styles:** balanced, always alive, raw spectrum, wave and mirror.
 - **Colours:** five themes, album art, album art multi-colour or four palettes, with an optional override for the visualization, effects, bars and lyrics.
 - **Screensaver mode:** the song title sits in a corner, hides itself and drifts to protect against burn-in. It can cover the Dock and menu bar, and start after a chosen number of idle minutes. Any input ends it.
-- **Over other apps:** the overlay also shows over other apps' full-screen windows. A per-app skip list keeps it out of the way of apps you pick, either by cutting the overlay out behind their windows (default) or by hiding it while one of them is in front.
+- **Over other apps:** the overlay also shows over other apps' full-screen windows. A per-app skip list keeps it out of the way of apps you pick, either by cutting the overlay out behind their windows (default) or by hiding it while one of them is in front. The Settings window is cut out by default (untick it in the list to change that).
 - **Profiles:** save the current look (lyrics, visualization, effects, bars and colours) and the monitor under a name and switch between looks in Settings or from the menu-bar icon. A built-in Default plus up to five of your own.
 - **Menu-bar app** with global keyboard shortcuts, a display picker to choose which monitor shows the overlay, and a settings window.
 
@@ -74,7 +80,7 @@ It hears your music through a Core Audio process tap, a built-in macOS feature. 
 
 All settings live in one window (Mode, Lyrics, Visualization, Effects, Colours, Bars, Screensaver, Keyboard shortcuts, Over other apps, Audio input, Now playing):
 
-![Settings window with every section](docs/media/settings.png)
+![Settings window with every section: profiles, lyrics, visualization, effects, colours, bars, screensaver, shortcuts and the skip list](docs/media/settings.png)
 
 ## Get started
 
@@ -86,7 +92,7 @@ All settings live in one window (Mode, Lyrics, Visualization, Effects, Colours, 
 
 ### Download
 
-Download **`SeethruHUD_1.0.2_aarch64.dmg`** from the **[latest release](https://github.com/AneelllK/SeethruHUD/releases/latest)**. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+Download **`SeethruHUD_1.0.3_aarch64.dmg`** from the **[latest release](https://github.com/AneelllK/SeethruHUD/releases/latest)**. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 ### Install
 
@@ -104,20 +110,22 @@ If the Privacy & Security button does not appear, run this once in Terminal and 
 xattr -dr com.apple.quarantine "/Applications/SeethruHUD.app"
 ```
 
+The `.dmg` is built from this repository's source by GitHub Actions ([release workflow](.github/workflows/release.yml)) when a version is tagged, and the code is MIT licensed, so you can check what you run. It is ad-hoc signed, not notarised, which is why the steps above are needed.
+
 Want to build it yourself instead? See [Building from source](CONTRIBUTING.md#building-from-source).
 
 ### First run
 
 1. The app opens in **Lyrics mode** and lives in the **menu bar** (the icon at the top right of your screen).
 2. When macOS asks, click **Allow** for **System Audio Recording** (see [Permissions](#permissions)).
-3. Play a song in **Apple Music** or **Spotify**. Lyrics and visuals appear over your desktop.
+3. Play a song in **Apple Music**, **Spotify** or a browser player such as YouTube. Lyrics and visuals appear over your desktop.
 4. Open the menu-bar icon and choose **Settings...** to change the look. The same menu switches the **Overlay** and **Screensaver** on and off and picks a **Profile**. Or press `Ctrl+Alt+Cmd+L` to switch the overlay on and off.
 
 On first launch the app uses a light default look: lyrics in the top half, fireflies, and bars along the bottom. Your own settings are kept on later launches.
 
 ### Take the tour
 
-New here? Open the menu-bar icon and choose **Take the tour**. You can also click **Start demo** at the top of Settings. The tour plays a built-in song and walks you through the main controls. When it ends, your settings go back exactly as they were.
+New here? Open the menu-bar icon and choose **Take the tour**. You can also click **Start demo** at the top of Settings. The tour walks you through the main controls with a built-in song, so it works before you grant any permission or play anything. If music is already playing it uses yours (**My music**). When it ends, your settings go back exactly as they were.
 
 ## Permissions
 
@@ -126,12 +134,12 @@ macOS asks the first time each feature is used. You can change any of them later
 | Prompt | Why | When |
 |---|---|---|
 | **System Audio Recording** (listed under **Screen & System Audio Recording**) | Analyses the sound your Mac plays to animate the visuals. Audio is analysed in memory on your Mac and never recorded or sent anywhere. If you deny it, the visuals stay still. | First start |
-| **Automation: Music** and **Automation: Spotify** | Read the current track, artist, album, artwork and playback position, so lyrics can be synced. One prompt per player, only while that player is running. The app never launches either player. | First poll while the player runs |
+| **Automation: Music** and **Automation: Spotify** | Read the current track, artist, album, artwork and playback position, so lyrics can be synced. One prompt per player, only while that player is running. Checking what plays never launches either player; the guided tour starts one (hidden, in the background) only if you click **Shuffle my Apple Music library** or **Resume Spotify**. | First poll while the player runs |
 | **Microphone** | Only if you choose an input device in **Settings > Audio input** (or on macOS older than 14.2, where there is no system audio tap). | Only then |
 
 No Screen Recording permission is used.
 
-**If you denied a prompt by mistake:** open **System Settings > Privacy & Security**, choose the section named in the table, turn **SeethruHUD** on, then quit and reopen the app.
+**If you denied a prompt by mistake:** macOS asks only once, so it will not ask again on the next launch. Open **System Settings > Privacy & Security**, choose the section named in the table, turn **SeethruHUD** on, then quit and reopen the app. For system audio, the **Open System Settings** button in SeethruHUD's Settings (shown while no audio arrives) takes you to the right page.
 
 ## Keyboard shortcuts
 
@@ -153,7 +161,7 @@ Pressing a feature shortcut while the overlay is off turns the overlay on with t
 | Player | Lyrics and song info | Album-art colours |
 |---|---|---|
 | Apple Music | yes | yes |
-| Spotify (desktop app) | yes (not yet tested against a live Spotify) | yes |
+| Spotify (desktop app) | beta: built and tested in code, not yet confirmed with a live Spotify account | yes |
 | Chrome, Edge, Safari, QuickTime and other apps that publish to macOS Now Playing | yes | where the app provides artwork |
 
 ## Developer
