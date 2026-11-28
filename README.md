@@ -162,7 +162,7 @@ Pressing a feature shortcut while the overlay is off turns the overlay on with t
 | Player | Lyrics and song info | Album-art colours |
 |---|---|---|
 | Apple Music | yes | yes |
-| Spotify (desktop app) | beta: built and tested in code, not yet confirmed with a live Spotify account | yes |
+| Spotify (desktop app) | yes | yes |
 | Chrome, Edge, Safari, QuickTime and other apps that publish to macOS Now Playing | yes | where the app provides artwork |
 
 ## Developer
