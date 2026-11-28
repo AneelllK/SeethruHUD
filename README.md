@@ -215,4 +215,8 @@ Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for
 
 ## Credits and license
 
-[MIT](LICENSE). The guided-tour demo includes the CC0 track "Liquid Flame" by Of Far Different Nature (details in [`public/demo/LICENSE.txt`](public/demo/LICENSE.txt)). A vendored MediaRemote helper is BSD-3 licensed (see `src-tauri/helpers/mediaremote/`).
+[MIT](LICENSE), copyright AneelllK. The guided-tour demo includes the CC0 track "Liquid Flame" by Of Far Different Nature (details in [`public/demo/LICENSE.txt`](public/demo/LICENSE.txt)). A vendored MediaRemote helper is BSD-3 licensed (see `src-tauri/helpers/mediaremote/`).
+
+### Name and icon
+
+The MIT license covers the code, not the brand. **SeethruHUD**, its icon and logo are trademarks of AneelllK. You are welcome to fork, modify and redistribute the code under the license, but please give your version a different name and icon, and do not present it as the official SeethruHUD. Official builds are only published on this repository's [Releases page](https://github.com/AneelllK/SeethruHUD/releases).
