@@ -94,10 +94,11 @@ export function usePulseDriver(
     // Debug measurement (AV_PROBE=1 in a debug build): summaries printed through log_line every 5 s.
     let probe: ReactivityProbe | null = null;
     let probeId = 0;
+    let disposed = false;
     if (inTauri) {
       void invoke<boolean>("probe_enabled")
         .then((on) => {
-          if (!on) return;
+          if (!on || disposed) return;
           probe = new ReactivityProbe();
           probeId = window.setInterval(() => {
             const line = probe?.flush(5);
@@ -158,6 +159,7 @@ export function usePulseDriver(
     const t = setTimeout(() => void startPreferredSource(engine), 0);
 
     return () => {
+      disposed = true;
       clearTimeout(t);
       clearInterval(logId);
       clearInterval(probeId);

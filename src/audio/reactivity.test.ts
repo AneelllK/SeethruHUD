@@ -85,3 +85,13 @@ describe("ReactivityShaper", () => {
     expect(reactivityLabel(0.25)).toBe("25%");
   });
 });
+
+describe("ReactivityShaper ramp", () => {
+  it("fades flux hits in above Default instead of jumping", () => {
+    const beatAt = (k: number) => new ReactivityShaper().apply(base({ hit: 1, hitBass: 1 }), k, DT).beat;
+    expect(beatAt(1.05)).toBeCloseTo(0.075, 3);
+    expect(beatAt(1.3)).toBeCloseTo(0.45, 3);
+    expect(beatAt(1.7)).toBe(1);
+    expect(beatAt(1.05)).toBeLessThan(beatAt(1.1));
+  });
+});

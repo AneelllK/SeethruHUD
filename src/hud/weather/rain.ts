@@ -117,7 +117,7 @@ export class Rain implements WeatherSim {
     this.time += dt;
     const t = this.time;
     const idle = RAIN_IDLE * (1 - 0.4 * a.boost);
-    this.active = Math.min(this.full, Math.round(this.full * Math.min(1, idle + (1 - idle) * a.energy + 0.25 * a.boost * a.beat)));
+    this.active = Math.min(this.full, Math.round(this.full * Math.min(1, idle + (1 - idle) * a.energy)));
     this.slant = 0.1 + 0.05 * Math.sin(t * 0.04) + a.gust * 0.22 + a.mids * 0.05;
     this.speedK = 0.8 + 0.45 * a.energy + (0.15 + 0.6 * a.boost) * a.beat;
     const { x, y, z, gy, alive } = this;
@@ -140,6 +140,16 @@ export class Rain implements WeatherSim {
     if (this.lastBeats < 0) this.lastBeats = a.beats;
     if (a.beats !== this.lastBeats) {
       this.lastBeats = a.beats;
+      // Raised Reactivity: a burst of extra drops already in the upper screen, so the downpour lands on the beat
+      // (drops respawning above the screen would only show up ~0.5 s later). Spare slots die when they land.
+      if (a.boost > 0.01) {
+        let extra = Math.round(this.full * 0.18 * a.boost);
+        for (let i = 0; i < this.full && extra > 0; i++) {
+          if (alive[i]) continue;
+          this.spawn(i, this.rand() * this.h * 0.35);
+          extra--;
+        }
+      }
       const n = Math.round((6 + 6 * a.energy) * (1 + a.boost) * Math.min(2.5, this.intensity));
       for (let k = 0; k < n; k++) {
         this.splash(this.rand() * this.w, this.h - this.rand() * this.h * 0.03, (7 + this.rand() * 10) * sizeGain(this.intensity), 0.55 + 0.25 * this.rand(), 0.5 + 0.25 * this.rand());

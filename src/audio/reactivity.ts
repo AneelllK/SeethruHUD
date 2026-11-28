@@ -25,6 +25,8 @@ const STRETCH = 2;
 const HIT_LIFT = 0.45;
 /** How much each band takes part (stretch and hit lift): motion follows the bass and mids, treble only shimmers. */
 const BAND_WEIGHT: Record<"bass" | "mids" | "treble", number> = { bass: 1, mids: 0.8, treble: 0.35 };
+/** Flux-hit weight in the beat = min(1, HIT_BEAT_RAMP * lift): 0 at Default, 45 % at 130 %, full from ~167 %. */
+const HIT_BEAT_RAMP = 1.5;
 /** At full lift: how far a rising swell lifts every band. */
 const SWELL_LIFT = 0.3;
 
@@ -86,7 +88,8 @@ export class ReactivityShaper {
       const add = l * warm * (HIT_LIFT * (r[HIT_OF[b]] ?? 0) + SWELL_LIFT * swell);
       o[b] = clamp01(base + dev + add);
     }
-    o.beat = lift > 0 ? Math.max(r.beat, warm * (r.hit ?? 0) * Math.min(1, 0.7 + 0.6 * lift)) : r.beat * calm;
+    // Flux hits fade in from zero above Default (full from ~167 %), so one step up is not a jump.
+    o.beat = lift > 0 ? Math.max(r.beat, warm * (r.hit ?? 0) * Math.min(1, HIT_BEAT_RAMP * lift)) : r.beat * calm;
     return o;
   }
 }

@@ -2,6 +2,16 @@
 
 What changed in each version of SeethruHUD. Each release on the [Releases page](https://github.com/AneelllK/SeethruHUD/releases) shows the section for its version.
 
+## 1.0.5 (2026-11-28)
+
+### Fixed
+
+- Reactivity: one step above Default no longer jumps; beat hits now fade in gradually (full strength from about 170 %).
+- Rain at a raised Reactivity: the extra downpour now lands on the beat (drops appear in view) instead of half a second later.
+- Closing Settings during the guided demo now ends the demo (settings restored, blur removed); before, cut-outs stayed paused until it was reopened.
+- Beat detector: hi-hat timing after a kick, a full reset on a new audio source, and safe band limits at low sample rates.
+- Debug builds: the reactivity probe timer no longer outlives the overlay.
+
 ## 1.0.4 (2026-11-28)
 
 ### Added

@@ -74,6 +74,11 @@ pub fn run() {
             if let tauri::WindowEvent::CloseRequested { api, .. } = event {
                 if window.label() == "main" {
                     api.prevent_close();
+                    // A tour in progress ends with the window (restores settings, drops the backdrop and the
+                    // tour mark, which otherwise keeps cut-outs paused while Settings is hidden).
+                    if let Err(err) = tauri::Emitter::emit(window, "settings-closing", ()) {
+                        eprintln!("[tour] could not emit settings-closing: {err}");
+                    }
                     if let Err(err) = window.hide() {
                         eprintln!("[tray] could not hide main window: {err}");
                     }

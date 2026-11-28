@@ -1,4 +1,4 @@
-import { emit } from "@tauri-apps/api/event";
+import { emit, listen } from "@tauri-apps/api/event";
 import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
 import { DEFAULT_DEMO_TRACK, DEMO_CHANNEL_KEY, DEMO_TRACKS, encodeDemoFlag, type DemoTrackId, type DemoTrackInfo } from "../hud/demo";
 import {
@@ -239,6 +239,20 @@ export function useTour(update: (patch: Partial<HudSettings>) => void): TourApi 
       pointer.hide();
     };
   }, [running, idx, reduced, apply, pointer]);
+
+  // Closing Settings (it only hides) ends the tour, like Exit.
+  useEffect(() => {
+    if (!inTauri) return;
+    let off: (() => void) | null = null;
+    let disposed = false;
+    void listen("settings-closing", () => exit())
+      .then((u) => (disposed ? u() : (off = u)))
+      .catch(() => {});
+    return () => {
+      disposed = true;
+      off?.();
+    };
+  }, [exit]);
 
   // Keyboard while the Settings window has focus.
   useEffect(() => {

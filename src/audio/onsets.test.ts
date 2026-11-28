@@ -65,3 +65,22 @@ describe("OnsetDetector bands", () => {
     expect(maxHigh).toBeGreaterThan(0.5);
   });
 });
+
+describe("OnsetDetector edge cases", () => {
+  it("survives a sample rate whose Nyquist is below the treble band", () => {
+    const d = new OnsetDetector();
+    for (let t = 0; t < 5; t += DT) d.process(frame(t, 0.5), 16000, 0.9, DT);
+    expect(Number.isFinite(d.hit)).toBe(true);
+    expect(d.count).toBeGreaterThan(0);
+  });
+
+  it("reset clears both cooldowns", () => {
+    const d = new OnsetDetector();
+    (d as unknown as { cool: number; coolHigh: number }).cool = 1;
+    (d as unknown as { cool: number; coolHigh: number }).coolHigh = 1;
+    d.reset();
+    const c = d as unknown as { cool: number; coolHigh: number };
+    expect(c.cool).toBe(0);
+    expect(c.coolHigh).toBe(0);
+  });
+});

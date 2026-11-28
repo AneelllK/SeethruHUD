@@ -68,6 +68,7 @@ export class OnsetDetector {
     this.vari.fill(0);
     this.frames = 0;
     this.cool = 0;
+    this.coolHigh = 0;
     this.fast = this.slow = 0;
   }
 
@@ -81,8 +82,9 @@ export class OnsetDetector {
     if (key !== this.rangeKey) {
       this.rangeKey = key;
       const binHz = sampleRate / (2 * n);
+      // Clamped to the spectrum, so a low sample rate (band above Nyquist) reads the top bin instead of past the end.
       this.range = EDGES.map(([lo, hi]) => {
-        const a = Math.max(1, Math.ceil(lo / binHz));
+        const a = Math.min(n - 1, Math.max(1, Math.ceil(lo / binHz)));
         return [a, Math.max(a, Math.min(n - 1, Math.floor(hi / binHz)))];
       });
       this.prev = null;
@@ -151,6 +153,7 @@ export class OnsetDetector {
       this.hitBass = Math.max(this.hitBass, strength[0]!);
       this.hitMid = Math.max(this.hitMid, strength[1]!);
       this.hitHigh = Math.max(this.hitHigh, strength[2]!);
+      if (strength[2]! > 0) this.coolHigh = MIN_GAP_S;
     }
   }
 }
