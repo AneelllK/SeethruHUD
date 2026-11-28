@@ -83,6 +83,7 @@
       "helpers/mediaremote/build/libMediaRemoteAdapter.dylib": "mediaremote/libMediaRemoteAdapter.dylib",
       "helpers/mediaremote/mediaremote-adapter.pl": "mediaremote/mediaremote-adapter.pl",
       "helpers/mediaremote/LICENSE": "mediaremote/LICENSE"
-    }
+    },
+    "copyright": "Copyright © 2026 AneelllK. SeethruHUD and its icon are trademarks of AneelllK."
   }
 }

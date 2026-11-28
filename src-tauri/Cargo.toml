@@ -3,6 +3,7 @@ name = "audio-visualizer"
 version = "1.0.5"
 description = "Audio-reactive desktop visualizer and lyric HUD"
 license = "MIT"
+authors = ["AneelllK"]
 edition = "2021"
 
 [lib]

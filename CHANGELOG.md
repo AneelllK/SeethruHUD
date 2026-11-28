@@ -2,6 +2,12 @@
 
 What changed in each version of SeethruHUD. Each release on the [Releases page](https://github.com/AneelllK/SeethruHUD/releases) shows the section for its version.
 
+## Unreleased
+
+### Changed
+
+- Copyright holder is now AneelllK (LICENSE, app info). The README notes that the SeethruHUD name and icon are trademarks: forks are welcome under MIT but need their own name and icon.
+
 ## 1.0.5 (2026-11-28)
 
 ### Fixed
