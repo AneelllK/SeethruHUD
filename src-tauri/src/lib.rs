@@ -83,6 +83,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             telemetry::log_telemetry,
             telemetry::save_snapshot,
+            telemetry::probe_enabled,
             telemetry::log_line,
             windows::toggle_window,
             windows::open_windows,

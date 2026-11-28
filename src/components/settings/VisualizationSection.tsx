@@ -4,6 +4,7 @@ import { inTauri } from "../../lib/tauri";
 import { findPlugin, openPluginsFolder, reloadShaderPlugins, useShaderPlugins, type ShaderPluginsState } from "../../lib/shaderPlugins";
 import { RANGES, type HudSettings } from "../../settings/hudSettings";
 import { getVisual } from "../../visuals";
+import { reactivityLabel } from "../../audio/reactivity";
 import { pct, Row, Segmented, Slider, Toggle } from "../Controls";
 import { OptionSliders, PluginParamSliders } from "./OptionSliders";
 import { ToggleSection } from "./ToggleSection";
@@ -75,6 +76,9 @@ export function VisualizationSection({ settings, update, disabled }: Props) {
       {inTauri && <PluginsRow plugins={plugins} />}
       <Row label="Opacity" value={pct(settings.visualOpacity)}>
         <Slider label="Visualization opacity" min={RANGES.visualOpacity[0]} max={RANGES.visualOpacity[1]} step={0.01} value={settings.visualOpacity} onChange={(v) => update({ visualOpacity: v })} />
+      </Row>
+      <Row label="Reactivity" value={reactivityLabel(settings.visualReactivity)}>
+        <Slider label="Visualization reactivity" min={RANGES.visualReactivity[0]} max={RANGES.visualReactivity[1]} step={0.05} value={settings.visualReactivity} onChange={(v) => update({ visualReactivity: v })} />
       </Row>
       <OptionSliders options={getVisual("visual", shownVisual)?.options} settings={settings} update={update} />
       <PluginParamSliders plugin={shownPlugin} settings={settings} update={update} />

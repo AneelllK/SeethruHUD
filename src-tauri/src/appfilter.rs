@@ -27,7 +27,6 @@ static CUT_APPS: Mutex<Vec<String>> = Mutex::new(Vec::new());
 /// Name of the skipped app that caused the hide-all (for the tooltip).
 static HIDDEN_BY: Mutex<String> = Mutex::new(String::new());
 
-#[allow(dead_code)]
 pub fn set_tour_active(active: bool) {
     TOUR_ACTIVE.store(active, Ordering::Relaxed);
 }

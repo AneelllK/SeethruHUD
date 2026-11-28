@@ -2,19 +2,57 @@ import { useEffect, useRef, type RefObject } from "react";
 import { AudioEngine, type AudioFrame } from "../audio/AudioEngine";
 import { AudioConditioner, type Reactive } from "../audio/reactive";
 import { startPreferredSource } from "../audio/preferredSource";
-import { debugLog } from "../lib/tauri";
+import { debugLog, inTauri } from "../lib/tauri";
+import { invoke } from "@tauri-apps/api/core";
+import { ReactivityProbe } from "../audio/reactivityProbe";
+import { REACTIVITY_DEFAULT, ReactivityShaper } from "../audio/reactivity";
 
 export type FrameSink = (reactive: Reactive, frame: AudioFrame, timeMs: number) => void;
 
 /** Fan-out of the conditioned frames to the visual layers. */
 export class FrameBus {
-  private readonly sinks = new Set<FrameSink>();
+  protected readonly sinks = new Set<FrameSink>();
   add(sink: FrameSink): () => void {
     this.sinks.add(sink);
     return () => this.sinks.delete(sink);
   }
   emit(r: Reactive, f: AudioFrame, t: number): void {
     for (const s of this.sinks) s(r, f, t);
+  }
+}
+
+/**
+ * A layer's view of the bus with its Reactivity slider applied (`k`, 1 = unchanged). Subscribes to the parent only
+ * while it has sinks of its own, so an idle layer costs nothing.
+ */
+export class ShapedBus extends FrameBus {
+  k = REACTIVITY_DEFAULT;
+  private readonly shaper = new ReactivityShaper();
+  private offParent: (() => void) | null = null;
+  private lastMs = 0;
+
+  constructor(private readonly parent: FrameBus) {
+    super();
+  }
+
+  override add(sink: FrameSink): () => void {
+    const off = super.add(sink);
+    if (!this.offParent) {
+      this.shaper.reset();
+      this.lastMs = 0;
+      this.offParent = this.parent.add((r, f, t) => {
+        const dt = this.lastMs ? Math.min(0.1, Math.max(0, (t - this.lastMs) / 1000)) : 1 / 60;
+        this.lastMs = t;
+        this.emit(this.shaper.apply(r, this.k, dt), f, t);
+      });
+    }
+    return () => {
+      off();
+      if (this.sinks.size === 0 && this.offParent) {
+        this.offParent();
+        this.offParent = null;
+      }
+    };
   }
 }
 
@@ -53,12 +91,28 @@ export function usePulseDriver(
     let wT = -1;
     const sum = { rb: 0, rm: 0, rt: 0, b: 0, m: 0, t: 0, beats: 0, n: 0 };
     let prevBeat = 0;
+    // Debug measurement (AV_PROBE=1 in a debug build): summaries printed through log_line every 5 s.
+    let probe: ReactivityProbe | null = null;
+    let probeId = 0;
+    if (inTauri) {
+      void invoke<boolean>("probe_enabled")
+        .then((on) => {
+          if (!on) return;
+          probe = new ReactivityProbe();
+          probeId = window.setInterval(() => {
+            const line = probe?.flush(5);
+            if (line) void invoke("log_line", { message: line }).catch(() => {});
+          }, 5000);
+        })
+        .catch(() => {});
+    }
 
     const off = engine.onFrame((frame, timeMs) => {
       const dt = lastMs ? Math.min(0.1, (timeMs - lastMs) / 1000) : 1 / 60;
       lastMs = timeMs;
       const r = cond.process(frame, dt, gainRef.current);
       bus.emit(r, frame, timeMs);
+      probe?.push(frame, r, dt);
 
       sum.rb += frame.bass;
       sum.rm += frame.mids;
@@ -106,6 +160,7 @@ export function usePulseDriver(
     return () => {
       clearTimeout(t);
       clearInterval(logId);
+      clearInterval(probeId);
       off();
       engine.dispose();
     };

@@ -107,6 +107,8 @@ export interface HudSettings {
   autoGain: boolean;
   /** Multiplier applied after auto-gain. */
   sensitivity: number;
+  /** How strongly the visualization follows the music (audio/reactivity.ts): 1 = as in 1.0.3, lower calms, higher livens. */
+  visualReactivity: number;
 
   // --- effects
   effect: Effect;
@@ -115,6 +117,8 @@ export interface HudSettings {
   effectOpacity: number;
   /** Particle density / size multiplier. */
   effectIntensity: number;
+  /** How strongly the effect follows the music (audio/reactivity.ts): 1 = as in 1.0.3. */
+  effectsReactivity: number;
 
   // --- bars
   /** Edges the bars grow from; empty = off. At most MAX_BAR_SIDES. */
@@ -155,6 +159,8 @@ export const RANGES = {
   sensitivity: [0.25, 4],
   effectOpacity: [0.05, 1],
   effectIntensity: [0.5, 3],
+  visualReactivity: [0, 2],
+  effectsReactivity: [0, 2],
   barsOpacity: [0.05, 1],
   barDepth: [0.05, 0.5],
   barSpan: [0.3, 1],
@@ -193,6 +199,8 @@ export const DEFAULTS: HudSettings = {
   effectLast: "fireflies",
   effectOpacity: 0.6,
   effectIntensity: 2,
+  visualReactivity: 1,
+  effectsReactivity: 1,
 
   barSides: ["bottom"],
   barSidesLast: ["bottom"],
@@ -312,6 +320,8 @@ export function sanitize(raw: unknown): Partial<HudSettings> {
   if (isEffect(o.effectLast)) out.effectLast = o.effectLast;
   if (isNum(o.effectOpacity)) out.effectOpacity = clamp(o.effectOpacity, RANGES.effectOpacity);
   if (isNum(o.effectIntensity)) out.effectIntensity = clamp(o.effectIntensity, RANGES.effectIntensity);
+  if (isNum(o.visualReactivity)) out.visualReactivity = clamp(o.visualReactivity, RANGES.visualReactivity);
+  if (isNum(o.effectsReactivity)) out.effectsReactivity = clamp(o.effectsReactivity, RANGES.effectsReactivity);
   // bars
   const sides = cleanSides(o.barSides);
   if (sides) out.barSides = sides;

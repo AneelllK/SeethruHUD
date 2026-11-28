@@ -63,9 +63,27 @@ pub fn centered_origin(visible: (f64, f64, f64, f64), w: f64, h: f64) -> (f64, f
 
 // ---- commands ------------------------------------------------------------------------------------
 
+/// Bumped on every backdrop show/hide, so a delayed "tour over" mark is dropped if the backdrop came back.
+static BACKDROP_GEN: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
 /// Shows (`true`) or hides (`false`) the blurred backdrop over the Settings window's display. Fades ~250 ms.
 #[tauri::command]
 pub fn tour_backdrop(app: AppHandle, show: bool) {
+    // The backdrop is up exactly while the tour runs. Mark it, so the cut-outs (own Settings window, skipped apps)
+    // and hide-all stand down: the backdrop is one of our own windows and covers the whole screen, so cutting our
+    // own windows out would cut out the entire overlay (the tour showed no bars, effects or visuals).
+    // Hiding: clear the mark only after the ~250 ms fade, and only if the backdrop was not shown again meanwhile.
+    let gen = BACKDROP_GEN.fetch_add(1, std::sync::atomic::Ordering::SeqCst) + 1;
+    if show {
+        crate::appfilter::set_tour_active(true);
+    } else {
+        std::thread::spawn(move || {
+            std::thread::sleep(std::time::Duration::from_millis(400));
+            if BACKDROP_GEN.load(std::sync::atomic::Ordering::SeqCst) == gen {
+                crate::appfilter::set_tour_active(false);
+            }
+        });
+    }
     #[cfg(target_os = "macos")]
     {
         let Some(settings) = app.get_webview_window(SETTINGS) else {

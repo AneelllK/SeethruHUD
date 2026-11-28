@@ -34,11 +34,13 @@ export const LOOK_KEYS = [
   "pluginParams",
   "autoGain",
   "sensitivity",
+  "visualReactivity",
   // effects
   "effect",
   "effectLast",
   "effectOpacity",
   "effectIntensity",
+  "effectsReactivity",
   // bars
   "barSides",
   "barSidesLast",

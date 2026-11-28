@@ -2,6 +2,17 @@
 
 What changed in each version of SeethruHUD. Each release on the [Releases page](https://github.com/AneelllK/SeethruHUD/releases) shows the section for its version.
 
+## Unreleased
+
+### Added
+
+- **Reactivity** sliders in Settings > Visualization and Settings > Effects: how strongly each follows the music. The default looks exactly like 1.0.3; lower calms it, higher makes it pulse on kicks, snares and hats. Saved in profiles.
+- A new beat detector that reads changes across bass, mids and treble, so loud, compressed songs (where the old bass-only detector missed about half the beats) still drive the visuals when Reactivity is raised. It never fires more than about three times a second, so nothing strobes.
+
+### Fixed
+
+- The guided demo showed no bars, effects or visualizations (since 1.0.2): its full-screen blur counted as one of SeethruHUD's own windows, so "cut out behind Settings" cut out the whole overlay. Cut-outs now pause while the demo runs.
+
 ## 1.0.3 (2026-11-27)
 
 ### Fixed

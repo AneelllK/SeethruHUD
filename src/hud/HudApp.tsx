@@ -10,7 +10,7 @@ import { ScreenOcclusionManager, type SubtitleRect } from "./ScreenOcclusionMana
 import { useLyrics } from "./useLyrics";
 import { useProfileMenu } from "../settings/profileMenu";
 import { browserCard, isMusicApp, mayFetchLyrics, saverTitleAllowed } from "./lyricsPolicy";
-import { FrameBus, usePulseDriver } from "./usePulseDriver";
+import { FrameBus, ShapedBus, usePulseDriver } from "./usePulseDriver";
 import { BarsLayer } from "./BarsLayer";
 import { LayerBoundary } from "./LayerBoundary";
 import { SaverTitle } from "./Screensaver";
@@ -151,6 +151,11 @@ function LyricsHud({ settings, saver, suppressed }: { settings: HudSettings; sav
 
   const rootRef = useRef<HTMLDivElement>(null);
   const bus = useMemo(() => new FrameBus(), []);
+  // Each layer group sees the audio through its own Reactivity slider (1 = unchanged).
+  const visualBus = useMemo(() => new ShapedBus(bus), [bus]);
+  const effectsBus = useMemo(() => new ShapedBus(bus), [bus]);
+  visualBus.k = settings.visualReactivity;
+  effectsBus.k = settings.effectsReactivity;
   const barsOn = settings.barSides.length > 0;
   const visuals = settings.visual !== "off" || settings.effect !== "off" || barsOn;
   const engineOn = useAudioSelfHeal(bus, playing);
@@ -371,12 +376,12 @@ function LyricsHud({ settings, saver, suppressed }: { settings: HudSettings; sav
       {/* Separate boundaries: loading one lazy layer must not hide the other. */}
       <LayerBoundary resetKey={`v:${visualId}`}>
         <Suspense fallback={null}>
-          {visualMod && <visualMod.component opacity={settings.visualOpacity} theme={visualTheme} bus={bus} settings={settings} params={visualMod.params} />}
+          {visualMod && <visualMod.component opacity={settings.visualOpacity} theme={visualTheme} bus={visualBus} settings={settings} params={visualMod.params} />}
         </Suspense>
       </LayerBoundary>
       <LayerBoundary resetKey={`e:${settings.effect}`}>
         <Suspense fallback={null}>
-          {effectMod && <effectMod.component opacity={settings.effectOpacity} theme={effectsTheme} bus={bus} settings={settings} params={effectMod.params} />}
+          {effectMod && <effectMod.component opacity={settings.effectOpacity} theme={effectsTheme} bus={effectsBus} settings={settings} params={effectMod.params} />}
         </Suspense>
       </LayerBoundary>
       {barsOn && <BarsLayer settings={settings} theme={barsTheme} mode={barModeOf(barsSrc)} palette={barsPalette} bus={bus} />}

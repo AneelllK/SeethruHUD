@@ -1,6 +1,7 @@
 import { featureFlip } from "../../settings/featureFlip";
 import { EFFECTS } from "../../settings/featureTypes";
 import { RANGES, type HudSettings } from "../../settings/hudSettings";
+import { reactivityLabel } from "../../audio/reactivity";
 import { pct, Row, Segmented, Slider } from "../Controls";
 import { ToggleSection } from "./ToggleSection";
 
@@ -22,6 +23,9 @@ export function EffectsSection({ settings, update, disabled }: Props) {
       </Row>
       <Row label="Intensity" value={`${settings.effectIntensity.toFixed(2)}×`}>
         <Slider label="Effect intensity" min={RANGES.effectIntensity[0]} max={RANGES.effectIntensity[1]} step={0.05} value={settings.effectIntensity} onChange={(v) => update({ effectIntensity: v })} />
+      </Row>
+      <Row label="Reactivity" value={reactivityLabel(settings.effectsReactivity)}>
+        <Slider label="Effect reactivity" min={RANGES.effectsReactivity[0]} max={RANGES.effectsReactivity[1]} step={0.05} value={settings.effectsReactivity} onChange={(v) => update({ effectsReactivity: v })} />
       </Row>
     </ToggleSection>
   );

@@ -1,4 +1,5 @@
 import type { AudioFrame } from "./AudioEngine";
+import { OnsetDetector } from "./onsets";
 
 /** Conditioned audio shared by every HUD consumer (CSS pulse vars, nebula, bars). */
 export interface Reactive {
@@ -20,6 +21,17 @@ export interface Reactive {
    * reaction by it so the first seconds fade in instead of shaking. Optional: `undefined` means fully warm.
    */
   warm?: number;
+  /**
+   * Fast transients from the multi-band spectral-flux detector (onsets.ts), 0..1, at most ~3 per second.
+   * Not used at the default Reactivity; the ReactivityShaper mixes them in when a layer's slider is raised.
+   * Optional: absent means none.
+   */
+  hit?: number;
+  hitBass?: number;
+  hitMid?: number;
+  hitHigh?: number;
+  /** Signed level change -1..1 (the music swelling above or falling below its last few seconds). */
+  swell?: number;
 }
 
 export interface GainSettings {
@@ -56,7 +68,22 @@ function knee(x: number): number {
  * soft knee, plus a bass onset detector. Mutates and returns a single object.
  */
 export class AudioConditioner {
-  readonly out: Reactive = { bass: 0, mids: 0, treble: 0, beat: 0, spectrumGain: 1, sensitivity: 1, autoGain: true, warm: 0 };
+  readonly out: Reactive = {
+    bass: 0,
+    mids: 0,
+    treble: 0,
+    beat: 0,
+    spectrumGain: 1,
+    sensitivity: 1,
+    autoGain: true,
+    warm: 0,
+    hit: 0,
+    hitBass: 0,
+    hitMid: 0,
+    hitHigh: 0,
+    swell: 0,
+  };
+  private readonly onsets = new OnsetDetector();
   private readonly peak = { bass: MIN_PEAK, mids: MIN_PEAK, treble: MIN_PEAK };
   private specPeak = SPEC_FLOOR;
   private bassAvg = 0;
@@ -77,6 +104,8 @@ export class AudioConditioner {
     this.primed = false;
     this.out.beat = 0;
     this.out.warm = 0;
+    this.onsets.reset();
+    this.out.hit = this.out.hitBass = this.out.hitMid = this.out.hitHigh = this.out.swell = 0;
   }
 
   process(frame: AudioFrame, dt: number, g: GainSettings): Reactive {
@@ -134,6 +163,15 @@ export class AudioConditioner {
     }
     this.bassAvg += (o.bass - this.bassAvg) * (1 - Math.exp(-dt / 0.4));
     o.beat *= Math.exp(-dt / 0.12);
+
+    // Flux transients (raw spectrum and raw level, so auto-gain saturation does not hide them).
+    const on = this.onsets;
+    on.process(s, frame.sampleRate || 48000, 0.5 * frame.bass + 0.3 * frame.mids + 0.2 * frame.treble, dt);
+    o.hit = on.hit;
+    o.hitBass = on.hitBass;
+    o.hitMid = on.hitMid;
+    o.hitHigh = on.hitHigh;
+    o.swell = live ? on.swell : 0;
     return o;
   }
 }

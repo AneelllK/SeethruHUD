@@ -53,6 +53,12 @@ pub fn log_telemetry(telemetry: Telemetry) {
     }
 }
 
+/// Whether the reactivity probe runs (AV_PROBE set; debug and test-hooks builds only, see `test_env`).
+#[tauri::command]
+pub fn probe_enabled() -> bool {
+    crate::test_env("AV_PROBE").is_ok()
+}
+
 /// Lets any window print a diagnostic line in the terminal (debug builds only).
 #[tauri::command]
 pub fn log_line(window: tauri::Window, message: String) {
