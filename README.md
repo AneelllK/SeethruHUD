@@ -22,6 +22,8 @@ Synced lyrics and music-reactive visuals as a see-through overlay on your Mac, p
 
 SeethruHUD is a small menu-bar app. While music plays, it shows the lyrics word by word and animates colourful visuals that follow the sound. All of it sits on a transparent layer above your desktop. The layer ignores the mouse, so you can keep working underneath it. Switch to screensaver mode and the same show fills the screen on black.
 
+**Make it yours, then extend it.** Nearly everything is a setting: which layers show, where the lyrics sit and in which font and glass material, the colours (themes, album art or your own palettes), how strongly visuals and effects react to the music, and on which monitor. When the built-in looks are not enough, [make your own visual](#make-your-own-visuals), even without coding.
+
 **Built to stay out of your way.** Every layer can be switched off, faded or moved: lyrics in one corner at low opacity, bars along one edge, no visuals at all, or the full show. Apps you choose (and the Settings window) are cut out of the overlay, and it can hide whenever one of them is in front. Save each setup as a **profile**, for example a quiet one for work and a full one for parties, and switch from the menu bar in one click.
 
 It hears your music through a Core Audio process tap, a built-in macOS feature. You do not need BlackHole, Loopback or any other audio driver.
@@ -30,10 +32,29 @@ It hears your music through a Core Audio process tap, a built-in macOS feature. 
 
 ![Screensaver: star trail, bottom spectrum bars and lyrics](docs/media/screensaver-hero.gif)
 
+## Make your own visuals
+
+Visuals are plugins, and you can add your own. Two samples come with the app:
+
+| | |
+|---|---|
+| ![Pulse rings: soft rings that ripple out with the beat](docs/media/plugin-pulse-rings.jpg) | ![Plasma dome: lightning tendrils that crackle with the music](docs/media/plugin-plasma-dome-saver.jpg) |
+| **Pulse rings** | **Plasma dome** |
+
+No coding needed. Let an AI write one for you:
+
+1. Copy the [starter prompt](docs/plugins/PROMPT.md) into ChatGPT, Claude, Gemini or any capable AI chat, and describe the look you want, for example *"slow neon waves along the bottom that swell with the bass"*.
+2. Save the two files it returns in a new folder inside the plugins folder (**Settings > Visualization > Plugins > Open folder**).
+3. Pick it under **Settings > Visualization**. It appears within seconds, follows the music and your colours, and gets its own sliders.
+
+Or copy one of the samples and tweak it. Share what you make in [Show your plugin](https://github.com/AneelllK/SeethruHUD/discussions/9). Plugins only draw on screen: no scripts, no network. Details for shader writers are in the [plugin guide](docs/plugins/README.md).
+
 ## Highlights
 
 | | |
 |---|---|
+| **Make it yours** | Every layer has its own options: lyric position, font, size and glass material; visualizations (Nebula, Star trail, Aurora and plugins) and effects (snow, rain, fireflies) with opacity, intensity and a **Reactivity** slider; bars on up to two edges in five styles; colours from themes, album art or palettes. Save each look as a **profile**. |
+| **Your own visuals** | Add visuals as plugins: two samples included, and a ready-made AI prompt writes new ones from a description. They follow the music and your colours, get their own sliders, and load live. See [Make your own visuals](#make-your-own-visuals). |
 | **Stays out of your way** | Fade, move or switch off each layer (lyrics, visuals, effects, bars), keep the overlay off the apps you choose, and switch between saved setups with **profiles** from the menu bar. |
 | **Kinetic synced lyrics** | Words animate in time with the song, sized by emphasis, in solid text or frosted, clear or liquid glass, in any part of the screen you pick. Timing is adjustable. Lyrics come from [LRCLIB](https://lrclib.net). |
 | **Any player** | Apple Music, Spotify, and browser players such as YouTube or SoundCloud in Safari, Chrome, Edge, Firefox, Arc, Brave and more. Video titles are tidied up first ("- Topic", "VEVO", "(Official Video)" and the like are dropped). |

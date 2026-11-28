@@ -4,6 +4,7 @@ A plugin is a custom visual for SeethruHUD, drawn instead of the built-in Nebula
 files in a folder, and you do not need to know how to program to make one.
 
 - [Make your own](#make-your-own)
+- [Let an AI write one](PROMPT.md): a ready-made prompt; describe the look, get the two files
 - [Try the ready-made samples](#try-the-ready-made-samples)
 - [Share a plugin](#share-a-plugin)
 - [For shader writers](#for-shader-writers) (technical)
