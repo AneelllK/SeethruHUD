@@ -49,3 +49,19 @@ describe("OnsetDetector", () => {
     expect(d.hit).toBeLessThan(0.01);
   });
 });
+
+describe("OnsetDetector bands", () => {
+  it("hats alone add treble shimmer but no beat", () => {
+    const d = new OnsetDetector();
+    let maxHigh = 0;
+    for (let t = 0; t < 8; t += DT) {
+      const s = new Uint8Array(N).fill(150);
+      for (let i = 0; i < N; i += 7) s[i] = 150 + ((i * 31 + Math.round(t * 600)) % 9);
+      if (t % 0.5 < 0.05) for (let i = 60; i < 250; i++) s[i] = 255; // ~5.6-23 kHz only
+      d.process(s, SR, 0.5, DT);
+      maxHigh = Math.max(maxHigh, d.hitHigh);
+    }
+    expect(d.count).toBe(0);
+    expect(maxHigh).toBeGreaterThan(0.5);
+  });
+});

@@ -116,6 +116,7 @@ pub fn run() {
             glass::set_lyric_glass_mask,
             plugins::list_shader_plugins,
             plugins::open_plugins_folder,
+            plugins::plugins_folder_path,
             tour::tour_backdrop,
             tour::tour_center_settings,
             tour::tour_demo,

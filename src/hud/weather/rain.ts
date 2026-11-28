@@ -116,9 +116,10 @@ export class Rain implements WeatherSim {
   step(dt: number, a: WeatherAudio): void {
     this.time += dt;
     const t = this.time;
-    this.active = Math.min(this.full, Math.round(this.full * (RAIN_IDLE + (1 - RAIN_IDLE) * a.energy)));
+    const idle = RAIN_IDLE * (1 - 0.4 * a.boost);
+    this.active = Math.min(this.full, Math.round(this.full * Math.min(1, idle + (1 - idle) * a.energy + 0.25 * a.boost * a.beat)));
     this.slant = 0.1 + 0.05 * Math.sin(t * 0.04) + a.gust * 0.22 + a.mids * 0.05;
-    this.speedK = 0.8 + 0.45 * a.energy + 0.15 * a.beat;
+    this.speedK = 0.8 + 0.45 * a.energy + (0.15 + 0.6 * a.boost) * a.beat;
     const { x, y, z, gy, alive } = this;
     for (let i = 0; i < RAIN_CAP; i++) {
       if (!alive[i]) {
@@ -139,7 +140,7 @@ export class Rain implements WeatherSim {
     if (this.lastBeats < 0) this.lastBeats = a.beats;
     if (a.beats !== this.lastBeats) {
       this.lastBeats = a.beats;
-      const n = Math.round((6 + 6 * a.energy) * Math.min(2.5, this.intensity));
+      const n = Math.round((6 + 6 * a.energy) * (1 + a.boost) * Math.min(2.5, this.intensity));
       for (let k = 0; k < n; k++) {
         this.splash(this.rand() * this.w, this.h - this.rand() * this.h * 0.03, (7 + this.rand() * 10) * sizeGain(this.intensity), 0.55 + 0.25 * this.rand(), 0.5 + 0.25 * this.rand());
       }

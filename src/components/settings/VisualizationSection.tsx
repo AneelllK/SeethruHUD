@@ -1,7 +1,8 @@
 import { featureFlip } from "../../settings/featureFlip";
 import { PLUGIN_VISUAL_PREFIX, VISUALS, type Visual } from "../../settings/featureTypes";
 import { inTauri } from "../../lib/tauri";
-import { findPlugin, openPluginsFolder, reloadShaderPlugins, useShaderPlugins, type ShaderPluginsState } from "../../lib/shaderPlugins";
+import { useEffect, useState } from "react";
+import { findPlugin, openPluginsFolder, pluginsFolderPath, reloadShaderPlugins, useShaderPlugins, type ShaderPluginsState } from "../../lib/shaderPlugins";
 import { RANGES, type HudSettings } from "../../settings/hudSettings";
 import { getVisual } from "../../visuals";
 import { reactivityLabel } from "../../audio/reactivity";
@@ -24,6 +25,10 @@ function PluginsRow({ plugins }: { plugins: ShaderPluginsState }) {
     if (Object.prototype.hasOwnProperty.call(plugins.compileErrors, p.id)) return [{ id: p.id, text: `${p.name} \u2014 failed to compile` }];
     return [];
   });
+  const [path, setPath] = useState<string | null>(null);
+  useEffect(() => {
+    void pluginsFolderPath().then(setPath);
+  }, []);
   return (
     <Row label="Plugins">
       <button type="button" className={pillCls} onClick={() => void openPluginsFolder()}>
@@ -32,6 +37,11 @@ function PluginsRow({ plugins }: { plugins: ShaderPluginsState }) {
       <button type="button" className={pillCls} onClick={reloadShaderPlugins}>
         Reload
       </button>
+      {path && (
+        <p className="w-full text-[11px] leading-snug text-slate-500">
+          Put each plugin in its own folder in <span className="select-text break-all font-mono text-slate-400">{path}</span>. New or changed plugins load within a few seconds; Reload forces it.
+        </p>
+      )}
       {problems.length > 0 && (
         <ul className="w-full text-[11px] text-rose-300/80">
           {problems.map((p) => (

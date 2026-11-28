@@ -5,6 +5,8 @@ export interface AudioInput {
   mids: number;
   treble: number;
   beat: number;
+  /** The layer's Reactivity slider (1 = Default; absent = 1). */
+  reactivity?: number;
 }
 
 /** No bus frame for this long means "no audio": the inputs relax to zero so the weather idles gently. */
@@ -32,6 +34,12 @@ export class WeatherAudio {
   gust = 0;
   /** Counts beat onsets (rising edges); effects compare it to spawn one-shot things such as splashes. */
   beats = 0;
+  /**
+   * 0..1: how far the Reactivity slider is above Default (0 at or below Default, 1 at 200 %). Effects add extra,
+   * beat-driven motion scaled by it, so Default keeps the 1.0.3 look. Eased so moving the slider never jumps.
+   */
+  boost = 0;
+  private inBoost = 0;
 
   private inBass = 0;
   private inMids = 0;
@@ -54,6 +62,8 @@ export class WeatherAudio {
     if (r.beat > this.inBeat) this.inBeat = r.beat;
     this.lastBeat = r.beat;
     this.lastFeed = timeMs;
+    const k = r.reactivity ?? 1;
+    this.inBoost = k > 1 ? Math.min(1, k - 1) : 0;
   }
 
   /** Advances the envelopes by `dt` seconds; `timeMs` is the same clock `feed` uses. */
@@ -67,6 +77,7 @@ export class WeatherAudio {
       this.inTreble *= k;
       this.inBeat = this.lastBeat = 0;
     }
+    this.boost = ease(this.boost, this.inBoost, dt, 0.3, 0.3);
     this.bass = ease(this.bass, this.inBass, dt, 0.06, 0.35);
     this.mids = ease(this.mids, this.inMids, dt, 0.15, 0.6);
     this.treble = ease(this.treble, this.inTreble, dt, 0.08, 0.4);
@@ -81,7 +92,7 @@ export class WeatherAudio {
       this.beats++;
       // Occasionally swing the gust the other way so the wind does not only ever blow one direction.
       if (Math.sin(this.now * 0.21) * Math.sin(this.now * 0.067 + 1.3) < -0.15) this.gustDir = -this.gustDir;
-      this.gustTarget = Math.max(-1, Math.min(1, this.gustTarget + this.gustDir * 0.35 * this.inBeat));
+      this.gustTarget = Math.max(-1, Math.min(1, this.gustTarget + this.gustDir * 0.35 * (1 + 1.5 * this.boost) * this.inBeat));
     } else if (this.inBeat < 0.2) {
       this.armed = true;
     }
@@ -92,6 +103,7 @@ export class WeatherAudio {
 
   reset(): void {
     this.bass = this.mids = this.treble = this.energy = this.beat = this.gust = 0;
+    this.boost = this.inBoost = 0;
     this.inBass = this.inMids = this.inTreble = this.inBeat = this.lastBeat = 0;
     this.gustTarget = 0;
     this.armed = true;

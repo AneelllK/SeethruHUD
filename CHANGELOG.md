@@ -2,11 +2,14 @@
 
 What changed in each version of SeethruHUD. Each release on the [Releases page](https://github.com/AneelllK/SeethruHUD/releases) shows the section for its version.
 
-## Unreleased
+## 1.0.4 (2026-11-28)
 
 ### Added
 
-- **Reactivity** sliders in Settings > Visualization and Settings > Effects: how strongly each follows the music. The default looks exactly like 1.0.3; lower calms it, higher makes it pulse on kicks, snares and hats. Saved in profiles.
+- **Reactivity** sliders in Settings > Visualization and Settings > Effects: how strongly each follows the music. The default looks exactly like 1.0.3; lower calms it, higher makes it pulse on kicks and snares. Saved in profiles.
+- Effects (snow, rain, fireflies) and Aurora respond to a raised Reactivity with stronger beat motion: snow falls faster and gusts, rain thickens and splashes, fireflies flash, aurora ripples. Motion follows the bass and mids; treble only adds shimmer.
+- Settings > Visualization > Plugins shows the plugins folder path.
+- README: new "Where your files are" section (settings, profiles, plugins, cache, how to reset).
 - A new beat detector that reads changes across bass, mids and treble, so loud, compressed songs (where the old bass-only detector missed about half the beats) still drive the visuals when Reactivity is raised. It never fires more than about three times a second, so nothing strobes.
 
 ### Fixed

@@ -71,9 +71,9 @@ export class Snow implements WeatherSim {
     this.time += dt;
     const t = this.time;
     const wind = 0.2 * Math.sin(t * 0.05) + 0.1 * Math.sin(t * 0.13 + 1) + a.gust * 1.4;
-    const sway = 0.45 + 1.1 * a.mids;
+    const sway = 0.45 + 1.1 * a.mids + 0.9 * a.boost * a.bass;
     const curl = a.mids * 26;
-    const fall = 1 + 0.35 * a.energy + 0.2 * a.beat;
+    const fall = 1 + 0.35 * a.energy + 0.2 * a.beat + a.boost * (1.4 * a.beat + 0.3 * a.bass);
     const { x, y, z, ph, fr, alive } = this;
     for (let i = 0; i < SNOW_CAP; i++) {
       if (!alive[i]) {
@@ -103,7 +103,7 @@ export class Snow implements WeatherSim {
     const d = s.dpr;
     const sg = sizeGain(this.intensity);
     const ag = alphaGain(this.intensity);
-    const lift = (1 + 0.15 * a.beat) * fade * ag;
+    const lift = (1 + (0.15 + 0.25 * a.boost) * a.beat) * fade * ag;
     const sparkle = 0.4 * a.treble;
     for (let i = 0; i < SNOW_CAP; i++) {
       if (!alive[i]) continue;

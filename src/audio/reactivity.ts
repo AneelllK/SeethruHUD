@@ -23,6 +23,8 @@ const HEADROOM = 0.35;
 const STRETCH = 2;
 /** At full lift: how far an onset in a band lifts that band's level. */
 const HIT_LIFT = 0.45;
+/** How much each band takes part (stretch and hit lift): motion follows the bass and mids, treble only shimmers. */
+const BAND_WEIGHT: Record<"bass" | "mids" | "treble", number> = { bass: 1, mids: 0.8, treble: 0.35 };
 /** At full lift: how far a rising swell lifts every band. */
 const SWELL_LIFT = 0.3;
 
@@ -69,17 +71,19 @@ export class ReactivityShaper {
     o.hitMid = r.hitMid;
     o.hitHigh = r.hitHigh;
     o.swell = r.swell;
+    o.reactivity = Math.max(REACTIVITY_RANGE[0], Math.min(REACTIVITY_RANGE[1], k));
 
-    const kk = Math.max(REACTIVITY_RANGE[0], Math.min(REACTIVITY_RANGE[1], k));
+    const kk = o.reactivity;
     const calm = Math.min(1, kk);
     const lift = Math.max(0, kk - 1);
     const warm = r.warm ?? 1;
     const swell = Math.max(0, r.swell ?? 0);
     for (const b of BANDS) {
       const avg = this.avg[b];
-      const base = avg * (1 - HEADROOM * lift);
-      const dev = (r[b] - avg) * calm * (1 + STRETCH * lift);
-      const add = lift * warm * (HIT_LIFT * (r[HIT_OF[b]] ?? 0) + SWELL_LIFT * swell);
+      const l = lift * BAND_WEIGHT[b];
+      const base = avg * (1 - HEADROOM * l);
+      const dev = (r[b] - avg) * calm * (1 + STRETCH * l);
+      const add = l * warm * (HIT_LIFT * (r[HIT_OF[b]] ?? 0) + SWELL_LIFT * swell);
       o[b] = clamp01(base + dev + add);
     }
     o.beat = lift > 0 ? Math.max(r.beat, warm * (r.hit ?? 0) * Math.min(1, 0.7 + 0.6 * lift)) : r.beat * calm;

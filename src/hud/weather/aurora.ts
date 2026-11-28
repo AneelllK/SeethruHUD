@@ -211,7 +211,7 @@ export class Aurora implements WeatherSim {
   step(dt: number, a: WeatherAudio): void {
     this.time += dt;
     this.sinceDraw += dt;
-    this.flow += dt * (0.6 + 1.2 * a.mids + 0.5 * a.beat);
+    this.flow += dt * (0.6 + 1.2 * a.mids + (0.5 + 1.2 * a.boost) * a.beat);
     if (this.lutMix < 1) this.easeLuts(dt);
     // Slow swell: ~0.25 s attack, ~1.2 s release (a flash needs sub-300 ms swings).
     const target = Math.min(1, 0.6 * a.bass + 0.4 * a.energy);
@@ -240,7 +240,7 @@ export class Aurora implements WeatherSim {
       0.6 * Math.sin(q * 7.5 + f * 0.18 * d + p) +
       0.28 * Math.sin(q * 19 - f * 0.31 * d + p * 2) +
       (0.06 + 0.12 * a.mids) * Math.sin(q * 41 + f * 0.9 + p) +
-      0.14 * a.beat * Math.sin(q * 27 - this.time * 3.2 + p);
+      0.14 * (1 + 3 * a.boost) * a.beat * Math.sin(q * 27 - this.time * 3.2 + p);
     return BASE[k]! + 0.05 * fold * (1 + 0.5 * a.mids);
   }
 
@@ -332,7 +332,7 @@ export class Aurora implements WeatherSim {
     const acc = this.acc;
     const t = this.time;
     acc.fill(0);
-    const reach = 0.8 + 0.3 * this.swell + 0.12 * a.beat;
+    const reach = 0.8 + 0.3 * this.swell + (0.12 + 0.2 * a.boost) * a.beat;
     const bright = this.brightness(a) * GAIN;
     const colYb = this.colYb;
     const colInvH = this.colInvH;

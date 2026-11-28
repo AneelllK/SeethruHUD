@@ -32,6 +32,8 @@ export interface Reactive {
   hitHigh?: number;
   /** Signed level change -1..1 (the music swelling above or falling below its last few seconds). */
   swell?: number;
+  /** The Reactivity slider this copy was shaped with (ReactivityShaper); absent means 1 (Default). */
+  reactivity?: number;
 }
 
 export interface GainSettings {

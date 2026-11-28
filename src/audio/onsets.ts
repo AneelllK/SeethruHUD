@@ -31,7 +31,7 @@ const EDGES = [
   [2500, 12000],
 ] as const;
 /** How much each band counts toward the combined hit. */
-const WEIGHT = [1, 0.85, 0.65] as const;
+const WEIGHT = [1, 0.85, 0.35] as const;
 /** Level-change (swell) averages, for music with few hard onsets (orchestral, ambient). */
 const SWELL_FAST_S = 0.3;
 const SWELL_SLOW_S = 3;
@@ -57,6 +57,7 @@ export class OnsetDetector {
   private readonly vari = [0, 0, 0];
   private frames = 0;
   private cool = 0;
+  private coolHigh = 0;
   private fast = 0;
   private slow = 0;
 
@@ -92,6 +93,7 @@ export class OnsetDetector {
     this.hitMid *= k;
     this.hitHigh *= k;
     this.cool -= dt;
+    this.coolHigh -= dt;
 
     // Swell: fast vs slow average of the raw level.
     const af = 1 - Math.exp(-dt / SWELL_FAST_S);
@@ -136,7 +138,13 @@ export class OnsetDetector {
     }
     for (let i = 0; i < n; i++) prev[i] = spectrum[i]!;
 
-    if (fired && this.cool <= 0) {
+    // A beat needs the kick or snare bands; hats alone only add treble shimmer (own cooldown, same rate cap).
+    const beat = strength[0]! > 0 || strength[1]! > 0;
+    if (!beat && fired && this.coolHigh <= 0) {
+      this.coolHigh = MIN_GAP_S;
+      this.hitHigh = Math.max(this.hitHigh, strength[2]!);
+    }
+    if (beat && this.cool <= 0) {
       this.cool = MIN_GAP_S;
       this.count++;
       this.hit = Math.max(this.hit, 0.6 + 0.4 * best);

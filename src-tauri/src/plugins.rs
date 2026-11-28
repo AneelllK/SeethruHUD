@@ -151,6 +151,20 @@ pub async fn list_shader_plugins(app: AppHandle) -> Vec<ShaderPlugin> {
     .unwrap_or_default()
 }
 
+/// The plugins folder for display, with the home folder shortened to `~`.
+#[tauri::command]
+pub fn plugins_folder_path(app: AppHandle) -> Result<String, String> {
+    let dir = plugins_dir(&app)?;
+    Ok(tilde(&dir, std::env::var_os("HOME").map(PathBuf::from).as_deref()))
+}
+
+fn tilde(dir: &Path, home: Option<&Path>) -> String {
+    match home.and_then(|h| dir.strip_prefix(h).ok()) {
+        Some(rest) => format!("~/{}", rest.display()),
+        None => dir.display().to_string(),
+    }
+}
+
 #[tauri::command]
 pub async fn open_plugins_folder(app: AppHandle) -> Result<(), String> {
     let dir = plugins_dir(&app)?;
@@ -565,6 +579,14 @@ pub fn folder_signature(root: &Path) -> Vec<(String, u64, u128)> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn plugins_path_is_shown_with_a_tilde() {
+        let home = Path::new("/Users/me");
+        let dir = Path::new("/Users/me/Library/Application Support/com.seethruhud.app/plugins");
+        assert_eq!(super::tilde(dir, Some(home)), "~/Library/Application Support/com.seethruhud.app/plugins");
+        assert_eq!(super::tilde(Path::new("/opt/x"), Some(home)), "/opt/x");
+    }
+
     use super::*;
     use serde_json::json;
     use std::sync::atomic::{AtomicUsize, Ordering};

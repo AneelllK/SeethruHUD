@@ -121,6 +121,17 @@ export function reloadShaderPlugins(): void {
 }
 
 /** Opens the plugins folder in Finder (creating it if needed). */
+/** The plugins folder for display (`~/Library/...`), or null outside the app. */
+export async function pluginsFolderPath(): Promise<string | null> {
+  if (!inTauri) return null;
+  try {
+    return await invoke<string>("plugins_folder_path");
+  } catch (e) {
+    debugLog(`plugins_folder_path failed: ${String(e)}`);
+    return null;
+  }
+}
+
 export async function openPluginsFolder(): Promise<void> {
   if (!inTauri) return;
   try {

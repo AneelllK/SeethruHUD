@@ -57,6 +57,7 @@ It hears your music through a Core Audio process tap, a built-in macOS feature. 
 - **Colours:** five themes, album art, album art multi-colour or four palettes, with an optional override for the visualization, effects, bars and lyrics.
 - **Screensaver mode:** the song title sits in a corner, hides itself and drifts to protect against burn-in. It can cover the Dock and menu bar, and start after a chosen number of idle minutes. Any input ends it.
 - **Over other apps:** the overlay also shows over other apps' full-screen windows. A per-app skip list keeps it out of the way of apps you pick, either by cutting the overlay out behind their windows (default) or by hiding it while one of them is in front. The Settings window is cut out by default (untick it in the list to change that).
+- **Reactivity:** a slider each for the visualization and the effects. Default is the calm look; raise it and they pulse on kicks and snares (bass and mids lead, treble only shimmers), lower it for a slow drift. Never strobes (at most about three hits a second).
 - **Profiles:** save the current look (lyrics, visualization, effects, bars and colours) and the monitor under a name and switch between looks in Settings or from the menu-bar icon. A built-in Default plus up to five of your own.
 - **Menu-bar app** with global keyboard shortcuts, a display picker to choose which monitor shows the overlay, and a settings window.
 
@@ -170,7 +171,10 @@ The [developer guide](docs/DEVELOPER-GUIDE.md) covers the code layout, the Tauri
 
 ### Plugins
 
-Add your own visualizations as shader plugins: a folder with a `manifest.json` and one GLSL fragment shader. They are shader-only (no JavaScript, no native code, no network), so installing one is as safe as opening an image. Drop a plugin folder into `~/Library/Application Support/com.seethruhud.app/plugins/` (Settings > Visualization > Plugins > Open folder) and pick it in Settings. Two examples are installed on first launch.
+Add your own visualizations as shader plugins: a folder with a `manifest.json` and one GLSL fragment shader. They are shader-only (no JavaScript, no native code, no network), so installing one is as safe as opening an image.
+
+- **Where they go:** one folder, `~/Library/Application Support/com.seethruhud.app/plugins/`, with each plugin in its own subfolder (`plugins/<id>/manifest.json` and the shader). There is no second location: the two bundled examples are copied into this same folder on first launch, and you can edit or delete them there.
+- **Install:** **Settings > Visualization > Plugins** shows this path; **Open folder** opens it in Finder. Copy the plugin folder in. The app checks the folder every 2 seconds, so new or changed plugins appear in the Visual list on their own; **Reload** forces it. Invalid plugins are listed there with the reason.
 
 Not a shader writer? Copy a sample folder, change its `id` and edit the two files. The [plugin guide](docs/plugins/README.md#make-your-own) explains the steps.
 
@@ -185,7 +189,21 @@ Not a shader writer? Copy a sample folder, change its `id` and edit the two file
 - **Browser and video players:** anything that publishes to macOS Now Playing (a browser tab, QuickTime) is looked up the same way, so a video's cleaned-up title and channel go to LRCLIB too. To stop that, set **Settings > Lyrics > Find lyrics for** to **Music apps only** (Apple Music, Spotify, Amazon Music). When a browser track has no match, the overlay shows "Lyrics not found" instead of its title.
 - **Album art** (only if a colour setting uses it): Apple Music artwork is read locally; Spotify artwork is downloaded from Spotify's image CDN.
 - **Audio** is analysed on your Mac and never recorded, stored or sent.
-- Settings stay on your Mac (`~/Library/Application Support/com.seethruhud.app/` and the app's local storage).
+- Settings stay on your Mac (see [Where your files are](#where-your-files-are)).
+
+## Where your files are
+
+Everything stays in your user Library. Nothing is written anywhere else. (`~` is your home folder; in Finder use **Go > Go to Folder...** and paste the path.)
+
+| What | Where |
+|---|---|
+| The app | `/Applications/SeethruHUD.app` (wherever you dragged it) |
+| Window, mode and app-skip state (`state.json`) | `~/Library/Application Support/com.seethruhud.app/` |
+| Shader plugins | `~/Library/Application Support/com.seethruhud.app/plugins/` |
+| Look settings, profiles and the lyrics cache (last 40 songs) | The app's local storage: `~/Library/WebKit/com.seethruhud.app/` |
+| Album artwork of the current song (for colours; owner-only folder, overwritten per song) | `~/Library/Caches/com.seethruhud.app/artwork/` |
+
+**Reset or uninstall:** quit SeethruHUD from its menu-bar icon, then delete those three `com.seethruhud.app` folders (and the app, to uninstall). The permissions you granted are listed in **System Settings > Privacy & Security**; remove SeethruHUD there too if you uninstall.
 
 ## Roadmap
 

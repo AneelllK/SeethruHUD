@@ -80,7 +80,7 @@ export class Fireflies implements WeatherSim {
     this.time += dt;
     const t = this.time;
     const { x, y, z, hd, ph, vis, w, h } = this;
-    const pace = 1 + 0.9 * a.mids;
+    const pace = 1 + 0.9 * a.mids + 0.8 * a.boost * a.bass;
     const visK = 1 - Math.exp(-dt / 1.2);
     for (let i = 0; i < FLY_CAP; i++) {
       vis[i] = vis[i]! + ((i < this.active ? 1 : 0) - vis[i]!) * visK;
@@ -115,7 +115,7 @@ export class Fireflies implements WeatherSim {
       const zi = z[i]!;
       const xi = x[i]!;
       const yi = y[i]!;
-      let g = this.glowOf(i) + 0.3 * a.bass + ks[i]! * a.beat;
+      let g = this.glowOf(i) + 0.3 * a.bass + (ks[i]! + 0.5 * a.boost) * a.beat;
       if (g > 1) g = 1;
       const cf = centreFade(xi, yi, w, h, 0.6);
       if (zi < 0.14) {
