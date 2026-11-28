@@ -6,6 +6,7 @@ What changed in each version of SeethruHUD. Each release on the [Releases page](
 
 ### Changed
 
+- **Licence: now GPL-3.0-or-later** (was MIT). SeethruHUD stays free and open source; anything distributed that is based on it must stay open source under the same licence. The shader examples in `plugins-examples/` are MIT, and your own plugins can use any licence.
 - Copyright holder is now AneelllK (LICENSE, app info). The README notes that the SeethruHUD name and icon are trademarks: forks are welcome under MIT but need their own name and icon.
 
 ## 1.0.5 (2026-11-28)

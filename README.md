@@ -9,7 +9,7 @@ Synced lyrics and music-reactive visuals as a see-through overlay on your Mac, p
 ![macOS 14.2+](https://img.shields.io/badge/macOS-14.2%2B-black?logo=apple)
 ![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-arm64-555)
 ![Tauri 2](https://img.shields.io/badge/Tauri-2-24c8db?logo=tauri&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
 ![SeethruHUD over a desktop: lyrics in the top half, fireflies and bars along the bottom](docs/media/default-lyrics.png)
 
@@ -111,7 +111,7 @@ If the Privacy & Security button does not appear, run this once in Terminal and 
 xattr -dr com.apple.quarantine "/Applications/SeethruHUD.app"
 ```
 
-The `.dmg` is built from this repository's source by GitHub Actions ([release workflow](.github/workflows/release.yml)) when a version is tagged, and the code is MIT licensed, so you can check what you run. It is ad-hoc signed, not notarised, which is why the steps above are needed.
+The `.dmg` is built from this repository's source by GitHub Actions ([release workflow](.github/workflows/release.yml)) when a version is tagged, and the code is open source (GPL-3.0), so you can check what you run. It is ad-hoc signed, not notarised, which is why the steps above are needed.
 
 Want to build it yourself instead? See [Building from source](CONTRIBUTING.md#building-from-source).
 
@@ -215,8 +215,8 @@ Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for
 
 ## Credits and license
 
-[MIT](LICENSE), copyright AneelllK. The guided-tour demo includes the CC0 track "Liquid Flame" by Of Far Different Nature (details in [`public/demo/LICENSE.txt`](public/demo/LICENSE.txt)). A vendored MediaRemote helper is BSD-3 licensed (see `src-tauri/helpers/mediaremote/`).
+Copyright (C) 2026 AneelllK. Licensed under the [GNU General Public License v3.0 or later](LICENSE): you may use, study, change and share SeethruHUD, and anything you distribute that is based on it must stay open source under the same licence, with this notice kept. The bundled shader examples in `plugins-examples/` are MIT, so you can start your own plugin from them under any licence. The guided-tour demo includes the CC0 track "Liquid Flame" by Of Far Different Nature (details in [`public/demo/LICENSE.txt`](public/demo/LICENSE.txt)). A vendored MediaRemote helper is BSD-3 licensed (see `src-tauri/helpers/mediaremote/`).
 
 ### Name and icon
 
-The MIT license covers the code, not the brand. **SeethruHUD**, its icon and logo are trademarks of AneelllK. You are welcome to fork, modify and redistribute the code under the license, but please give your version a different name and icon, and do not present it as the official SeethruHUD. Official builds are only published on this repository's [Releases page](https://github.com/AneelllK/SeethruHUD/releases).
+The licence covers the code, not the brand. **SeethruHUD**, its icon and logo are trademarks of AneelllK. You are welcome to fork, modify and redistribute the code under the GPL, but please give your version a different name and icon, and do not present it as the official SeethruHUD. Official builds are only published on this repository's [Releases page](https://github.com/AneelllK/SeethruHUD/releases).

@@ -92,7 +92,7 @@ Plugins are shader-only: no JavaScript, no native code, no network.
 
 ## Licence
 
-SeethruHUD is released under the [MIT License](LICENSE). By contributing, you agree that your contribution is offered under the same licence.
+SeethruHUD is released under the [GNU General Public License v3.0 or later](LICENSE). By contributing, you agree that your contribution is offered under the same licence (shader examples in `plugins-examples/` under MIT).
 
 ## Questions
 
