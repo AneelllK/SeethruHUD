@@ -290,6 +290,7 @@ Plugins are small, so sharing them is easy. A few ground rules keep it friendly 
 
 - **Zip the folder.** Share `<id>.zip` with the `<id>/` folder at the top (see the command above). Check that unzipping
   it into the plugins folder gives `<id>/manifest.json` and nothing nested deeper.
+- **Your plugin, your licence.** Plugins only talk to SeethruHUD through the documented contract (a manifest and a shader the app loads as data), so the app's GPL does not apply to them: license your own plugin however you like. The bundled examples are MIT, so starting from one is fine too.
 - **Choose a licence for your shader** and say which one in your README and a `LICENSE` file (MIT, CC0 or CC-BY are
   common for shaders). Without a licence, others have no permission to reuse your work. You can also put the licence name
   in the shader's first comment line.
