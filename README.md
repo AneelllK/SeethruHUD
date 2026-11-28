@@ -114,7 +114,7 @@ All settings live in one window (Mode, Lyrics, Visualization, Effects, Colours, 
 
 ### Download
 
-Download **`SeethruHUD_1.0.3_aarch64.dmg`** from the **[latest release](https://github.com/AneelllK/SeethruHUD/releases/latest)**. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+Download **`SeethruHUD_<version>_aarch64.dmg`** from the **[latest release](https://github.com/AneelllK/SeethruHUD/releases/latest)**. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 ### Install
 
