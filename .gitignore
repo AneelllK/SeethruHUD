@@ -39,7 +39,6 @@ recordings/
 .idea/
 
 # Kept local, not part of the public repo: plugin AI prompt, its Claude skill, the black-hole sample, candidate GIFs
-/docs/plugins/PROMPT.md
 /plugins-examples/black-hole/
 /.claude/skills/av-shader-plugin/
 docs/media/candidates/
