@@ -11,6 +11,10 @@ Synced lyrics and music-reactive visuals as a see-through overlay on your Mac, p
 ![Tauri 2](https://img.shields.io/badge/Tauri-2-24c8db?logo=tauri&logoColor=white)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
+[![Download for macOS](https://img.shields.io/badge/Download-for%20macOS-2ea44f?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/AneelllK/SeethruHUD/releases/latest)
+
+<sub>Free, open source. First launch needs one extra step: see [Get started](#get-started).</sub>
+
 ![SeethruHUD over a desktop: lyrics in the top half, fireflies and bars along the bottom](docs/media/default-lyrics.png)
 
 </div>
