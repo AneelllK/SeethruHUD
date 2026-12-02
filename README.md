@@ -13,6 +13,7 @@ Synced lyrics and music-reactive visuals as a see-through overlay on your Mac, p
 
 [![Download for Apple Silicon](https://img.shields.io/badge/Download-Apple%20Silicon-2ea44f?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/AneelllK/SeethruHUD/releases/latest/download/SeethruHUD_AppleSilicon.dmg)
 [![Download for Intel or any Mac](https://img.shields.io/badge/Download-Intel%20or%20any%20Mac-2ea44f?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/AneelllK/SeethruHUD/releases/latest/download/SeethruHUD_Universal.dmg)
+[![Installation steps](https://img.shields.io/badge/Installation%20steps-0969da?style=for-the-badge&logo=readthedocs&logoColor=white)](#install)
 
 <sub>Apple Silicon means M1 or later. On an Intel Mac, or if unsure, use the second button. Free, open source. First launch needs one extra step: see [Get started](#get-started).</sub>
 
