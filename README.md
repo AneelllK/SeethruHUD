@@ -133,21 +133,29 @@ What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 ### Install
 
-1. Open the downloaded `.dmg` and drag **SeethruHUD** into **Applications**.
-2. Open **Applications** and double-click **SeethruHUD**. macOS blocks it the first time, because the app is not notarized by Apple. Click **Done** (do not click Move to Trash).
-3. Open **System Settings**, then go to **Privacy & Security**.
-4. Scroll down to the **Security** section. It says SeethruHUD was blocked. Click **Open Anyway**, then enter your password or use Touch ID.
-5. In the confirmation window, click **Open**.
+macOS blocks the download once, because SeethruHUD is not notarised by Apple. You approve it one time, and after that it opens normally.
 
-On **macOS 14 (Sonoma)** you can skip the Settings trip: right-click **SeethruHUD** in Applications, choose **Open**, then click **Open** again.
+> [!CAUTION]
+> When macOS says the file was **Not Opened**, click **Done**. **Do NOT click Move to Trash.**
 
-If the Privacy & Security button does not appear, run this once in Terminal and open the app again:
+1. Double-click the downloaded `.dmg`. macOS shows the **Not Opened** message: click **Done**.
+2. Open **System Settings**, then go to **Privacy & Security**.
+3. Scroll down to the **Security** section. It says the SeethruHUD file was blocked. Click **Open Anyway**, then enter your password or use Touch ID.
+4. In the confirmation window, click **Open**. The `.dmg` opens.
+5. Drag **SeethruHUD** into **Applications**, then open it from **Applications**. No second approval is needed.
+
+On some macOS versions the `.dmg` opens straight away and the block appears when you first open the app instead. Use the same steps: **Done**, then **Open Anyway** in Privacy & Security. On **macOS 14 (Sonoma)** you can skip the Settings trip: right-click **SeethruHUD** in Applications, choose **Open**, then click **Open** again.
+
+**Clicked Move to Trash by mistake?** Open the **Trash** from the Dock, right-click the `.dmg` and choose **Put Back** (it returns to your Downloads folder), then start again at step 1. You can also simply download it again.
+
+If the **Open Anyway** button does not appear, run one of these once in Terminal and try again:
 
 ```sh
-xattr -dr com.apple.quarantine "/Applications/SeethruHUD.app"
+xattr -d com.apple.quarantine ~/Downloads/SeethruHUD_*.dmg           # before opening the .dmg
+xattr -dr com.apple.quarantine "/Applications/SeethruHUD.app"       # if the app is already installed
 ```
 
-Both `.dmg` files are built from this repository's source by GitHub Actions ([release workflow](.github/workflows/release.yml)) when a version is tagged, and the code is open source (GPL-3.0), so you can check what you run. It is ad-hoc signed, not notarised, which is why the steps above are needed.
+Both `.dmg` files are built from this repository's source by GitHub Actions ([release workflow](.github/workflows/release.yml)) when a version is tagged, and the code is open source (GPL-3.0), so you can check what you run. They are ad-hoc signed, not notarised, which is why the steps above are needed.
 
 Want to build it yourself instead? See [Building from source](CONTRIBUTING.md#building-from-source).
 
