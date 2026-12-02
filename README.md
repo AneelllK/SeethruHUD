@@ -133,7 +133,7 @@ What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 ### Install
 
-macOS blocks the download once, because SeethruHUD is not notarised by Apple. You approve it one time, and after that it opens normally.
+The first time, macOS asks you to approve SeethruHUD. This is normal for free, open-source Mac apps that are not yet signed with a paid Apple Developer ID; it does not mean anything is wrong with the app. You approve it once, and after that it opens like any other app.
 
 > [!CAUTION]
 > When macOS says the file was **Not Opened**, click **Done**. **Do NOT click Move to Trash.**
