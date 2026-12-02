@@ -22,7 +22,7 @@ Open a GitHub issue. The more of this you include, the faster it can be fixed:
 
 ## Development setup
 
-You need an Apple Silicon Mac with macOS 14.2 or later, Xcode Command Line Tools, Node, pnpm, and Rust installed with rustup. Homebrew's `rustup` is keg-only, so `cargo` may not be on your `PATH` after installing it. The [developer guide](docs/DEVELOPER-GUIDE.md) shows the one-time fix.
+You need a Mac (Apple Silicon or Intel) with macOS 14.2 or later, Xcode Command Line Tools, Node, pnpm, and Rust installed with rustup. Homebrew's `rustup` is keg-only, so `cargo` may not be on your `PATH` after installing it. The [developer guide](docs/DEVELOPER-GUIDE.md) shows the one-time fix.
 
 ```sh
 pnpm install
@@ -58,6 +58,8 @@ pnpm tauri build --bundles app,dmg    # release .app and .dmg, ad-hoc signed
 ```
 
 The bundles are written to `src-tauri/target/release/bundle/` (`macos/` for the `.app`, `dmg/` for the `.dmg`). Only one copy of the app with a given bundle id should run at a time, because both would fight for the global shortcuts.
+
+To build both published downloads, add the two Rust targets once with `rustup target add aarch64-apple-darwin x86_64-apple-darwin`, then run `pnpm tauri build --target aarch64-apple-darwin --bundles app,dmg` and `pnpm tauri build --target universal-apple-darwin --bundles app,dmg`. Those bundles are written to `src-tauri/target/<target>/release/bundle/`.
 
 Published releases are built by GitHub Actions when a version tag such as `v1.0.0` is pushed. The workflow is in `.github/workflows/release.yml`, and the tag must match the version in `src-tauri/tauri.conf.json`.
 

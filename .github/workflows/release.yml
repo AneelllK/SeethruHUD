@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   build-dmg:
-    runs-on: macos-latest   # Apple Silicon runner, matches the aarch64 DMG
+    runs-on: macos-latest   # Apple Silicon runner; builds an arm64 DMG and a universal (arm64 + x86_64) DMG
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -57,6 +57,7 @@ jobs:
         uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable branch
         with:
           toolchain: stable
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
 
       - name: Cache Rust build
         uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
@@ -74,18 +75,34 @@ jobs:
       - name: Rust tests
         run: cargo test --manifest-path src-tauri/Cargo.toml
 
-      - name: Build app and DMG
-        run: pnpm tauri build --bundles app,dmg
+      # Two downloads: a smaller Apple Silicon-only DMG and a universal one that
+      # also runs on Intel. The universal build reuses the arm64 compile.
+      - name: Build Apple Silicon app and DMG
+        run: pnpm tauri build --target aarch64-apple-darwin --bundles app,dmg
+
+      - name: Build universal app and DMG
+        run: pnpm tauri build --target universal-apple-darwin --bundles app,dmg
 
       - name: Verify code signature
         run: |
-          codesign --verify --deep --strict src-tauri/target/release/bundle/macos/SeethruHUD.app
+          for t in aarch64-apple-darwin universal-apple-darwin; do
+            codesign --verify --deep --strict "src-tauri/target/$t/release/bundle/macos/SeethruHUD.app"
+          done
+
+      # Fixed names (no version), so the README buttons can link to
+      # releases/latest/download/<name> and always get the newest build.
+      - name: Give the DMGs fixed names
+        run: |
+          mkdir -p "$RUNNER_TEMP/dist"
+          cp src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/*.dmg "$RUNNER_TEMP/dist/SeethruHUD_AppleSilicon.dmg"
+          cp src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg "$RUNNER_TEMP/dist/SeethruHUD_Universal.dmg"
+          ls -l "$RUNNER_TEMP/dist"
 
       - name: Upload DMG as workflow artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: SeethruHUD-dmg
-          path: src-tauri/target/release/bundle/dmg/*.dmg
+          path: ${{ runner.temp }}/dist/*.dmg
           if-no-files-found: error
 
       - name: Create GitHub Release
@@ -94,6 +111,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" \
-            src-tauri/target/release/bundle/dmg/*.dmg \
+            "$RUNNER_TEMP/dist/SeethruHUD_AppleSilicon.dmg" \
+            "$RUNNER_TEMP/dist/SeethruHUD_Universal.dmg" \
             --title "SeethruHUD $GITHUB_REF_NAME" \
             --notes-file "$RUNNER_TEMP/release-notes.md"

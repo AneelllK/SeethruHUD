@@ -4,11 +4,11 @@ A contributor guide for the code as it is today. If this file and the source dis
 
 ## 1. What it is
 
-SeethruHUD is a macOS (Apple Silicon, 14.2 or later) menu-bar app that draws a full-screen, transparent, click-through overlay (the "HUD") over the desktop. The overlay shows kinetic synced lyrics (from LRCLIB) for the track that is playing, one audio-reactive visualization (Nebula, Star trail, Aurora or a shader plugin), an optional particle effect, and spectrum bars. A separate Settings window (`main`) controls everything, and a screensaver mode shows the same view on black. Audio comes from a Core Audio process tap, so no virtual audio driver is needed.
+SeethruHUD is a macOS (Apple Silicon or Intel, 14.2 or later) menu-bar app that draws a full-screen, transparent, click-through overlay (the "HUD") over the desktop. The overlay shows kinetic synced lyrics (from LRCLIB) for the track that is playing, one audio-reactive visualization (Nebula, Star trail, Aurora or a shader plugin), an optional particle effect, and spectrum bars. A separate Settings window (`main`) controls everything, and a screensaver mode shows the same view on black. Audio comes from a Core Audio process tap, so no virtual audio driver is needed.
 
 ## 2. Prerequisites and commands
 
-Prerequisites: Apple Silicon Mac with macOS 14.2+, Xcode Command Line Tools, Node, pnpm, and Rust via rustup. Homebrew's `rustup` is keg-only, so `cargo` is not on `PATH` after installing it. Add it once:
+Prerequisites: Mac (Apple Silicon or Intel) with macOS 14.2+, Xcode Command Line Tools, Node, pnpm, and Rust via rustup. Homebrew's `rustup` is keg-only, so `cargo` is not on `PATH` after installing it. Add it once:
 
 ```sh
 export PATH="/opt/homebrew/opt/rustup/bin:$PATH"   # put this in ~/.zshrc
@@ -22,11 +22,12 @@ rustup default stable
 | Type-check and unit tests | `pnpm typecheck && pnpm test` |
 | Rust tests | `(cd src-tauri && cargo test)` |
 | Frontend production build only | `pnpm build` (`tsc --noEmit` then `vite build` into `dist/`) |
-| Release bundle | `pnpm tauri build --bundles app,dmg` |
+| Release bundle (this Mac's architecture) | `pnpm tauri build --bundles app,dmg` |
+| Release bundles as published (needs `rustup target add aarch64-apple-darwin x86_64-apple-darwin`) | `pnpm tauri build --target aarch64-apple-darwin --bundles app,dmg` and `pnpm tauri build --target universal-apple-darwin --bundles app,dmg` |
 
 - The first `pnpm tauri dev` compiles every Rust crate and takes several minutes; later restarts are much faster. `touch src-tauri/src/lib.rs` forces a Rust rebuild and restart.
 - `pnpm tauri build` runs `pnpm build` first and also builds the MediaRemote helper (`src-tauri/build.rs` runs `helpers/mediaremote/build.sh`). If the helper fails to build, the app still builds but loses browser and Amazon Music now-playing.
-- Bundles land in `src-tauri/target/release/bundle/macos/SeethruHUD.app` and `src-tauri/target/release/bundle/dmg/SeethruHUD_<version>_aarch64.dmg`. They are ad-hoc signed (`bundle.macOS.signingIdentity` is `"-"`) and not notarised, so a copy that arrives with the quarantine flag needs the Gatekeeper steps in the [README](../README.md#install).
+- Bundles land in `src-tauri/target/release/bundle/macos/SeethruHUD.app` and `src-tauri/target/release/bundle/dmg/SeethruHUD_<version>_<arch>.dmg`, where `<arch>` is `aarch64` on Apple Silicon and `x64` on Intel. With `--target`, they land in `src-tauri/target/<target>/release/bundle/` instead, and the universal DMG is named `SeethruHUD_<version>_universal.dmg`. The release workflow publishes these two as `SeethruHUD_AppleSilicon.dmg` and `SeethruHUD_Universal.dmg` (fixed names, so the README buttons can link to `releases/latest/download/<name>`). They are ad-hoc signed (`bundle.macOS.signingIdentity` is `"-"`) and not notarised, so a copy that arrives with the quarantine flag needs the Gatekeeper steps in the [README](../README.md#install).
 - Bundle identifier `com.seethruhud.app` (the early builds used `com.audiovisualizer.direct`; `src-tauri/src/migrate.rs` copies their `state.json`, `display.json`, plugins and web-view storage on the first launch of the real app, never for test builds with another identifier), product name `SeethruHUD`. Rust-owned state lives in `~/Library/Application Support/com.seethruhud.app/` (`state.json`, `display.json`, and the `plugins/` folder). The webview's `localStorage` is stored by WebKit under the same identifier.
 - Tee the dev run so you can read it later: `mkdir -p .debug && pnpm tauri dev 2>&1 | tee .debug/app.log` (`.debug/` is git-ignored). "The log" below means this output.
 - Browser preview without Tauri: `pnpm dev`, then open `http://localhost:1420/?view=hud&mode=screensaver` (HUD with a fake track), `?view=main` (settings), or `?view=weather&effect=<id>` (one effect). In a plain browser `inTauri` is false, Tauri calls are no-ops and the audio is the synthetic beat.
