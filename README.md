@@ -7,13 +7,14 @@
 Synced lyrics and music-reactive visuals as a see-through overlay on your Mac, plus a full-screen screensaver. No audio driver to install.
 
 ![macOS 14.2+](https://img.shields.io/badge/macOS-14.2%2B-black?logo=apple)
-![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-arm64-555)
+![Apple Silicon and Intel](https://img.shields.io/badge/Mac-Apple%20Silicon%20%7C%20Intel-555)
 ![Tauri 2](https://img.shields.io/badge/Tauri-2-24c8db?logo=tauri&logoColor=white)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
-[![Download for macOS](https://img.shields.io/badge/Download-for%20macOS-2ea44f?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/AneelllK/SeethruHUD/releases/latest)
+[![Download for Apple Silicon](https://img.shields.io/badge/Download-Apple%20Silicon-2ea44f?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/AneelllK/SeethruHUD/releases/latest/download/SeethruHUD_AppleSilicon.dmg)
+[![Download for Intel or any Mac](https://img.shields.io/badge/Download-Intel%20or%20any%20Mac-2ea44f?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/AneelllK/SeethruHUD/releases/latest/download/SeethruHUD_Universal.dmg)
 
-<sub>Free, open source. First launch needs one extra step: see [Get started](#get-started).</sub>
+<sub>Apple Silicon means M1 or later. On an Intel Mac, or if unsure, use the second button. Free, open source. First launch needs one extra step: see [Get started](#get-started).</sub>
 
 ![SeethruHUD over a desktop: lyrics in the top half, fireflies and bars along the bottom](docs/media/default-lyrics.png)
 
@@ -113,12 +114,21 @@ All settings live in one window (Mode, Lyrics, Visualization, Effects, Colours, 
 ### Requirements
 
 - **macOS 14.2 or later**, needed for system audio capture.
-- **Apple Silicon** (M1 or later). Intel Macs are not supported or tested.
+- An **Apple Silicon** (M1 or later) or **Intel** Mac.
 - For lyrics and song info: **Apple Music** or **Spotify** (desktop app), or another app that publishes to the macOS Now Playing feed (see [Supported players](#supported-players)). The visuals react to whatever audio your Mac plays, from any app.
 
 ### Download
 
-Download **`SeethruHUD_<version>_aarch64.dmg`** from the **[latest release](https://github.com/AneelllK/SeethruHUD/releases/latest)**. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+Download one file from the **[latest release](https://github.com/AneelllK/SeethruHUD/releases/latest)**:
+
+| Your Mac | File |
+|---|---|
+| Apple Silicon (M1 or later) | **[`SeethruHUD_AppleSilicon.dmg`](https://github.com/AneelllK/SeethruHUD/releases/latest/download/SeethruHUD_AppleSilicon.dmg)**, smaller download |
+| Intel, or not sure | **[`SeethruHUD_Universal.dmg`](https://github.com/AneelllK/SeethruHUD/releases/latest/download/SeethruHUD_Universal.dmg)**, runs on any supported Mac |
+
+To check your Mac: Apple menu → **About This Mac**. "Chip: Apple M…" means Apple Silicon; "Processor: … Intel …" means Intel.
+
+What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 ### Install
 
@@ -136,7 +146,7 @@ If the Privacy & Security button does not appear, run this once in Terminal and 
 xattr -dr com.apple.quarantine "/Applications/SeethruHUD.app"
 ```
 
-The `.dmg` is built from this repository's source by GitHub Actions ([release workflow](.github/workflows/release.yml)) when a version is tagged, and the code is open source (GPL-3.0), so you can check what you run. It is ad-hoc signed, not notarised, which is why the steps above are needed.
+Both `.dmg` files are built from this repository's source by GitHub Actions ([release workflow](.github/workflows/release.yml)) when a version is tagged, and the code is open source (GPL-3.0), so you can check what you run. It is ad-hoc signed, not notarised, which is why the steps above are needed.
 
 Want to build it yourself instead? See [Building from source](CONTRIBUTING.md#building-from-source).
 

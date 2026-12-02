@@ -2,6 +2,12 @@
 
 What changed in each version of SeethruHUD. Each release on the [Releases page](https://github.com/AneelllK/SeethruHUD/releases) shows the section for its version.
 
+## Unreleased
+
+### Added
+
+- Intel Macs are supported. Each release now has two downloads: `SeethruHUD_AppleSilicon.dmg` for Apple Silicon and `SeethruHUD_Universal.dmg`, which runs on Apple Silicon and Intel. The file names no longer include the version, so the README's two download buttons always get the latest release.
+
 ## 1.0.6 (2026-11-28)
 
 ### Changed
